@@ -1,0 +1,6 @@
+node_modules
+dist
+_src
+_raw
+.env
+.env.local

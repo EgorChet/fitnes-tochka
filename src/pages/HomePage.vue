@@ -1,0 +1,128 @@
+<script setup>
+import { useSeo, organizationLd } from '../composables/useSeo.js'
+import { site, img } from '../data/site.js'
+import { zones, news, tradeIn } from '../data/content.js'
+import LeadForm from '../components/LeadForm.vue'
+import CtaBand from '../components/CtaBand.vue'
+import ReviewsSection from '../components/ReviewsSection.vue'
+
+useSeo({
+  title: 'Фитнес-клуб в Косино и Новокосино — Фитнес Точка',
+  description: 'Фитнес-клуб «Фитнес Точка» в Косино и Новокосино (Москва, ул. Салтыковская, 8): 90+ тренажёров, 30+ групповых программ, детский клуб, SPA. Две пробные тренировки за 0 ₽.',
+  path: '/',
+  ld: [organizationLd()],
+})
+
+const marquee = ['Тренажёрный зал', 'Групповые программы', 'Детский клуб', 'Сауна и хаммам', 'Бойцовский клуб', 'Сайкл', 'Пилатес', 'Персональные тренировки']
+const latest = news.slice(0, 3)
+const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-treadmills', 'gym-machines'].map((n) => img(`${n}.webp`))
+</script>
+
+<template>
+  <section class="hero">
+    <div class="hero__bg"><img :src="img('gym-hero.webp')" alt="Тренажёрный зал фитнес-клуба «Фитнес Точка»" width="1600" height="1067" fetchpriority="high" /></div>
+    <div class="container hero__inner">
+      <div>
+        <span class="eyebrow">Фитнес-клуб · Косино · Новокосино</span>
+        <h1>Меняй себя вместе с <em>Фитнес Точкой</em></h1>
+        <p class="hero__lead">Современный зал с панорамными окнами, 30+ групповых программ, детский клуб и SPA. Приходите на две пробные тренировки за 0 ₽ — самостоятельно и с тренером.</p>
+        <div class="hero__cta">
+          <router-link class="btn" to="/contacts#trial">Записаться на пробное</router-link>
+          <router-link class="btn btn--ghost" to="/schedule">Смотреть расписание</router-link>
+        </div>
+      </div>
+      <div class="stats">
+        <div v-for="s in site.stats" :key="s.label" class="stat"><b>{{ s.value }}</b><span>{{ s.label }}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span v-for="(m, i) in [...marquee, ...marquee]" :key="i">{{ m }}</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Программы</span><h2>Больше, <em>чем фитнес</em></h2></div>
+        <p>Всё для тренировок в одном месте — от силовых зон до сауны и детских секций.</p>
+      </div>
+      <div class="bento">
+        <router-link v-for="(z, i) in zones" :key="z.id" v-reveal="i * 80" class="tile" :to="z.id === 'kids' ? '/kids' : z.id === 'spa' ? '/spa' : z.id === 'group' ? '/programs' : '/about'">
+          <img :src="img(z.img)" :alt="z.title" loading="lazy" width="900" height="600" />
+          <div class="tile__body"><h3>{{ z.title }}</h3><p>{{ z.text }}</p></div>
+        </router-link>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container split">
+      <div v-reveal>
+        <span class="eyebrow">О нас</span>
+        <h2>Вместе <em>лучше</em></h2>
+        <p style="margin-top:22px">Фитнес Точка — место, где собираются люди, которые следят за здоровьем и физической формой. Мы предлагаем широкий выбор программ, индивидуальный подход к каждому клиенту, помогаем выстроить рацион и создать эффективную программу тренировок.</p>
+        <p>Мы заботимся не только о физическом состоянии, но и о психологическом комфорте. Уютная атмосфера и дружелюбный персонал сделают время в клубе приятным и полезным.</p>
+        <router-link class="link-arrow" to="/about">Подробнее о клубе</router-link>
+      </div>
+      <div v-reveal="120" class="split__media"><img :src="img('zone-group.webp')" alt="Групповая тренировка в клубе" loading="lazy" width="900" height="720" /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Галерея</span><h2>Здоровая <em>атмосфера</em></h2></div></div>
+      <div class="gallery">
+        <img v-for="(g, i) in gallery" :key="g" v-reveal="i * 60" :src="g" alt="Интерьер клуба «Фитнес Точка»" loading="lazy" width="800" height="600" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container split split--reverse">
+      <div v-reveal class="split__media" style="aspect-ratio:auto"><img :src="img('tradein.webp')" alt="Трейд-ин клубной карты" loading="lazy" width="900" height="500" /></div>
+      <div v-reveal="120">
+        <span class="eyebrow">Трейд-ин</span>
+        <h2>Обменяем карту <em>другого клуба</em></h2>
+        <p style="margin-top:20px">{{ tradeIn.text }}</p>
+        <router-link class="btn" to="/contacts#trial">Обменять карту</router-link>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Спецпредложения</span><h2>Новости <em>и акции</em></h2></div>
+        <router-link class="link-arrow" to="/news">Все новости</router-link>
+      </div>
+      <div class="grid">
+        <router-link v-for="(n, i) in latest" :key="n.slug" v-reveal="i * 80" class="card" :to="`/news/${n.slug}`">
+          <div class="card__media"><img :src="img(n.img)" :alt="n.title" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body"><span class="chip">{{ n.tag }}</span><h3>{{ n.title }}</h3><span class="link-arrow">Подробнее</span></div>
+        </router-link>
+      </div>
+    </div>
+  </section>
+
+  <ReviewsSection />
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div v-reveal>
+          <span class="eyebrow">Начните сейчас</span>
+          <h2>Сделайте шаг <em>вперёд</em></h2>
+          <ul class="checks"><li>Современное оборудование</li><li>Профессиональные тренеры</li><li>Широкий выбор занятий</li><li>Комфортные условия</li></ul>
+        </div>
+        <div v-reveal="120" class="lead">
+          <LeadForm source="Главная" title="Бесплатный тест-драйв" text="Познакомьтесь с клубом на пробном занятии." />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</template>

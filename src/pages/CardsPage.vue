@@ -1,0 +1,56 @@
+<script setup>
+import { useSeo } from '../composables/useSeo.js'
+import { SITE_URL, site, img } from '../data/site.js'
+import { cards } from '../data/content.js'
+import PageHero from '../components/PageHero.vue'
+import CtaBand from '../components/CtaBand.vue'
+
+useSeo({
+  title: 'Клубные карты и абонементы',
+  description: 'Годовые клубные карты «Фитнес Точки» в Косино и Новокосино: «Безлимит 365» — 29 600 ₽, «Льготная» — 26 900 ₽. Безлимитное посещение, заморозка на 30 дней, онлайн-оплата и рассрочка.',
+  path: '/cards',
+  crumbs: [{ name: 'Карты', path: '/cards' }],
+  ld: cards.map((c) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: `Клубная карта «${c.title}»`,
+    description: c.text,
+    image: `${SITE_URL}/img/card-red.webp`,
+    brand: { '@type': 'Brand', name: site.name },
+    offers: { '@type': 'Offer', price: c.price, priceCurrency: 'RUB', availability: 'https://schema.org/InStock', url: `${SITE_URL}/cards/` },
+  })),
+})
+const fmt = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' ')
+</script>
+
+<template>
+  <PageHero eyebrow="Клубные карты" lead="Годовые абонементы с безлимитным посещением в часы работы клуба. Стоимость коротких карт уточняйте в отделе продаж." :crumbs="[{ name: 'Карты', path: '/cards' }]">
+    <template #title>Выберите <em>карту</em></template>
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="price-grid">
+        <article v-for="(c, i) in cards" :key="c.id" v-reveal="i * 90" class="price" :class="{ 'price--featured': c.featured }">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <h2 style="font-size:2.2rem">{{ c.title }}</h2><span class="chip">{{ c.badge }}</span>
+          </div>
+          <div class="price__amount">{{ fmt(c.price) }}<small>₽ / год</small></div>
+          <p>{{ c.text }}</p>
+          <router-link class="btn" :to="{ path: '/checkout', query: { card: c.id } }">Купить онлайн</router-link>
+        </article>
+      </div>
+      <div class="split" style="margin-top:56px">
+        <ul class="checks">
+          <li>Безлимитное посещение в часы работы клуба</li>
+          <li>Заморозка карты на 30 дней</li>
+          <li>Оплата банковской картой онлайн</li>
+          <li>Беспроцентная рассрочка и помесячная оплата — уточняйте у менеджера</li>
+        </ul>
+        <div v-reveal class="split__media" style="aspect-ratio:16/10"><img :src="img('card-gold.webp')" alt="Клубная карта «Фитнес Точка»" loading="lazy" width="900" height="560" /></div>
+      </div>
+      <p class="muted" style="margin-top:32px">Другие тарифы и короткие карты — у менеджера: <a :href="`tel:${site.phones.sales.href}`" class="link-arrow">{{ site.phones.sales.label }}</a></p>
+    </div>
+  </section>
+  <CtaBand />
+</template>
