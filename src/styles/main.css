@@ -560,3 +560,7 @@ em { font-weight: inherit; }
   .hero .hero__lead { -webkit-line-clamp: 4; line-clamp: 4; }
 }
 @media (min-width: 1200px) { .ft-nav { gap: 6px 13px; font-size: 0.86rem; flex-wrap: nowrap; white-space: nowrap; } .ft-soc a { padding: 6px 12px; } .ft-top { gap: 24px; } }
+.card__media:has(.nv) { aspect-ratio: 4 / 3; }
+.post__cover:has(.nv) { aspect-ratio: auto; max-height: none; }
+@media (min-width: 700px) { .post__cover:has(.nv) .nv { min-height: 380px; } }
+.nv--promo:has(img[src*="card-red"]) { background: radial-gradient(circle at 70% 30%, #3a0a12, #0a0a0c 70%); }

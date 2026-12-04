@@ -1,4 +1,5 @@
 <script setup>
+import NewsVisual from '../components/NewsVisual.vue'
 import { ref, onMounted } from 'vue'
 import { useHead } from '@unhead/vue'
 import { useSeo, organizationLd } from '../composables/useSeo.js'
@@ -128,7 +129,7 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
       </div>
       <div class="grid">
         <router-link v-for="(n, i) in latest" :key="n.slug" v-reveal="i * 80" class="card" :to="`/news/${n.slug}`">
-          <div class="card__media banner"><img class="banner__bg" :src="img(n.img)" alt="" aria-hidden="true" loading="lazy" width="800" height="600" /><img class="banner__img" :src="img(n.img)" :alt="n.title" loading="lazy" width="800" height="600" /></div>
+          <div class="card__media"><NewsVisual :post="n" /></div>
           <div class="card__body"><span class="chip">{{ n.tag }}</span><h3>{{ n.title }}</h3><span class="link-arrow">Подробнее</span></div>
         </router-link>
       </div>

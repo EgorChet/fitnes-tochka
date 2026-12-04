@@ -1,4 +1,5 @@
 <script setup>
+import NewsVisual from '../components/NewsVisual.vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useSeo } from '../composables/useSeo.js'
@@ -41,7 +42,7 @@ if (post.value) {
     <section class="section" style="padding-top:0">
       <div class="container">
         <div class="post">
-          <div class="post__cover banner"><img class="banner__bg" :src="img(post.img)" alt="" aria-hidden="true" width="1200" height="800" /><img class="banner__img" :src="img(post.img)" :alt="post.title" width="1200" height="800" /></div>
+          <div class="post__cover"><NewsVisual :post="post" big /></div>
           <div v-if="post.offers" class="offers" :class="`offers--${post.offers.length}`">
             <div v-for="(o, i) in post.offers" :key="i" class="offer"><b>{{ o.big }}</b><span>{{ o.text }}</span></div>
           </div>

@@ -140,6 +140,7 @@ export const reviews = [
 export const news = [
   {
     slug: 'novogodnie-podarki',
+    visual: { photo: 'card-red.webp', pos: '70% 20%', big: '−10%', sub: 'на клубную карту + 1 месяц фитнеса и 30 дней заморозки' },
     title: 'Новогодние подарки в «Фитнес Точке»',
     date: '2026-12-03',
     tag: 'Акция',
@@ -158,6 +159,7 @@ export const news = [
   },
   {
     slug: 'nabor-hudozhestvennaya-gimnastika',
+    visual: { photo: 'kids-gymnastics.webp', big: '3–6 лет', sub: 'открыт набор в группы по художественной гимнастике для девочек' },
     title: 'Открыт набор в группы по художественной гимнастике для девочек',
     date: '2026-10-26',
     tag: 'Новость',
@@ -180,6 +182,7 @@ export const news = [
   },
   {
     slug: 'dve-probnye-trenirovki',
+    visual: { photo: 'personal.webp', big: '0 ₽', sub: 'две пробные тренировки: самостоятельно и с тренером' },
     title: 'Две пробные тренировки за 0 ₽: самостоятельно и с тренером',
     date: '2026-07-21',
     tag: 'Акция',
@@ -195,6 +198,7 @@ export const news = [
   },
   {
     slug: 'modernizaciya-kluba',
+    visual: { photo: 'locker-1.webp', big: 'Обновление', sub: 'новое оборудование, раздевалки и свет' },
     title: 'Обновлённый клуб: новое оборудование, раздевалки и свет',
     date: '2025-07-07',
     tag: 'Новость',
