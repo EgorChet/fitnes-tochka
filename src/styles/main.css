@@ -510,3 +510,5 @@ em { font-weight: inherit; }
 }
 .mobile-bar { transition: transform 0.4s var(--ease), opacity 0.3s; }
 .mobile-bar.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
+/* Видео в шапке не обрезается по бокам на широких экранах: высота подстраивается под 16:9 */
+@media (min-width: 900px) { .hero { min-height: max(640px, min(100svh, 56.25vw)); } .hero__video, .hero__bg img { object-position: center; } }

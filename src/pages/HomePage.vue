@@ -22,11 +22,10 @@ const base = import.meta.env.BASE_URL
 // Видео подбираем на клиенте: на телефоне — вертикальная версия, иначе — горизонтальная.
 // Без JS и в пререндере видео не грузится, показывается постер.
 const heroSrc = ref(undefined)
-const heroPoster = ref(img('gym-hero.webp'))
+const heroPoster = img('gym-hero.webp')
 onMounted(() => {
   const mobile = window.matchMedia('(max-width: 899px)').matches
   heroSrc.value = `${base}video/${mobile ? 'hero-mobile' : 'hero'}.mp4`
-  if (mobile) heroPoster.value = `${base}video/poster-mobile.webp`
 })
 const latest = news.slice(0, 3)
 const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-treadmills', 'gym-machines'].map((n) => img(`${n}.webp`))
