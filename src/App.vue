@@ -2,6 +2,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import AppUpdateBanner from './components/AppUpdateBanner.vue'
 import { site } from './data/site.js'
 
 const bar = ref(null)
@@ -59,6 +60,7 @@ onBeforeUnmount(() => {
     <router-view />
   </main>
   <SiteFooter />
+  <AppUpdateBanner />
   <div class="mobile-bar">
     <a class="btn btn--ghost btn--sm" :href="`tel:${site.phones.sales.href}`">Позвонить</a>
     <router-link class="btn btn--sm" to="/contacts#trial">Пробное занятие</router-link>
