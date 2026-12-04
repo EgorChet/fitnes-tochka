@@ -82,20 +82,6 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
     </div>
   </section>
 
-  <section class="section section--alt">
-    <div class="container video-split">
-      <div v-reveal>
-        <span class="eyebrow">Видео</span>
-        <h2>Загляни <em>внутрь клуба</em></h2>
-        <p style="margin-top:20px">Посмотрите, как выглядят залы, студии и атмосфера «Фитнес Точки» — а потом приходите на пробное занятие.</p>
-        <router-link class="btn" to="/contacts#trial">Записаться на пробное</router-link>
-      </div>
-      <div v-reveal="120" class="phone">
-        <video :src="`${base}video/fitnes-tochka.mp4`" :poster="`${base}video/poster.webp`" controls playsinline preload="none" width="720" height="1280" />
-      </div>
-    </div>
-  </section>
-
   <section class="section">
     <div class="container">
       <div class="section-head"><div><span class="eyebrow">Галерея</span><h2>Здоровая <em>атмосфера</em></h2></div></div>
