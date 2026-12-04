@@ -539,3 +539,17 @@ em { font-weight: inherit; }
   .tile__body { padding: 18px; }
   .tile__body p { font-size: 0.88rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }
+
+/* ===== Мобильные тренеры и баннер «Присоединяйся» ===== */
+@media (max-width: 640px) {
+  .coach-grid { gap: 10px; }
+  .coach { border-radius: 16px; }
+  .coach::after { background: linear-gradient(180deg, transparent 55%, rgba(10, 10, 12, 0.95)); }
+  .coach__body { padding: 12px; }
+  .coach__body h3 { font-size: 1.02rem; line-height: 1.15; }
+  .coach__body span { font-size: 0.74rem; display: block; margin-top: 3px; line-height: 1.25; }
+  .cta-tiles { display: none; }
+  .cta-band { padding: 26px 22px; }
+  .cta-band h2 { max-width: none; margin-bottom: 10px; }
+  .cta-band p { font-size: 0.95rem; }
+}
