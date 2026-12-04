@@ -15,13 +15,13 @@ const lockers = [img('locker-1.webp'), img('locker-2.webp')]
 </script>
 
 <template>
-  <PageHero eyebrow="О клубе" lead="Место, где собираются люди, которые следят за здоровьем и физической формой. Индивидуальный подход, программы тренировок и дружелюбная атмосфера." :crumbs="[{ name: 'О клубе', path: '/about' }]">
+  <PageHero image="gym-hero.webp" eyebrow="О клубе" lead="Место, где собираются люди, которые следят за здоровьем и физической формой. Индивидуальный подход, программы тренировок и дружелюбная атмосфера." :crumbs="[{ name: 'О клубе', path: '/about' }]">
     <template #title>Вместе <em>лучше</em></template>
   </PageHero>
 
   <section class="section" style="padding-top:0">
     <div class="container">
-      <div class="grid">
+      <div class="grid grid--tight">
         <div v-for="(a, i) in advantages" :key="a" v-reveal="i * 70" class="card"><div class="card__body"><span class="chip">0{{ i + 1 }}</span><h3>{{ a }}</h3></div></div>
       </div>
     </div>

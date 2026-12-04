@@ -19,7 +19,7 @@ const groups = [
 </script>
 
 <template>
-  <PageHero eyebrow="Команда" lead="Опытные тренеры с профильным образованием и спортивными достижениями. Подберут программу под вашу цель и уровень подготовки." :crumbs="[{ name: 'Тренеры', path: '/coaches' }]">
+  <PageHero image="gym-rack.webp" eyebrow="Команда" lead="Опытные тренеры с профильным образованием и спортивными достижениями. Подберут программу под вашу цель и уровень подготовки." :crumbs="[{ name: 'Тренеры', path: '/coaches' }]">
     <template #title>Наши <em>тренеры</em></template>
   </PageHero>
   <section class="section" style="padding-top:0">

@@ -57,7 +57,30 @@ export const createApp = ViteSSG(
       return { top: 0 }
     },
   },
-  ({ app }) => {
+  ({ app, isClient }) => {
     app.directive('reveal', reveal)
+    if (isClient) {
+      const el = document.getElementById('loader')
+      if (el) {
+        const bar = el.querySelector('i')
+        const num = el.querySelector('span')
+        const t0 = performance.now()
+        const MIN = 1100
+        let loaded = document.readyState === 'complete'
+        window.addEventListener('load', () => (loaded = true))
+        const tick = (t) => {
+          const p = Math.min((t - t0) / MIN, 1)
+          const v = loaded ? p : Math.min(p, 0.9)
+          bar.style.setProperty('--p', v)
+          num.textContent = Math.round(v * 100)
+          if (v >= 1) {
+            el.classList.add('done')
+            setTimeout(() => el.remove(), 1200)
+          } else requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+        setTimeout(() => el.classList.add('done'), 6000)
+      }
+    }
   },
 )

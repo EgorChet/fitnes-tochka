@@ -14,7 +14,7 @@ useSeo({
 </script>
 
 <template>
-  <PageHero eyebrow="Контакты" lead="Приходите знакомиться с клубом — или напишите нам в удобный мессенджер." :crumbs="[{ name: 'Контакты', path: '/contacts' }]">
+  <PageHero image="gym-bench.webp" eyebrow="Контакты" lead="Приходите знакомиться с клубом — или напишите нам в удобный мессенджер." :crumbs="[{ name: 'Контакты', path: '/contacts' }]">
     <template #title>Мы <em>ждём вас</em></template>
   </PageHero>
   <section class="section" style="padding-top:0">

@@ -147,7 +147,7 @@ em { font-style: normal; color: var(--accent); }
 }
 
 /* ---------- Карточки ---------- */
-.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
 .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease-out, border-color 0.3s, box-shadow 0.45s var(--ease); }
 .card:hover { --lift: -6px; border-color: rgba(253, 0, 46, 0.5); box-shadow: 0 24px 50px -24px rgba(253, 0, 46, 0.45); }
 .card__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
@@ -366,4 +366,57 @@ textarea.input { min-height: 110px; resize: vertical; }
   .badge { width: 92px; top: calc(var(--header-h) + 10px); right: 16px; }
   .badge text { font-size: 16px; }
   .hero h1 { font-size: clamp(2.8rem, 13vw, 4.6rem); }
+}
+
+/* ===== Бегущая строка: современные «пилюли» ===== */
+.marquee { border: 0; background: transparent; padding: 22px 0 6px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee__track { gap: 10px; animation-duration: 55s; }
+.marquee span, .marquee span:nth-child(n) { font-family: var(--font-body); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.08em; padding: 10px 18px; gap: 0; color: var(--text); -webkit-text-stroke: 0; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.04); }
+.marquee span::after { content: none; }
+.marquee span:nth-child(3n + 1) { border-color: rgba(253, 0, 46, 0.55); background: rgba(253, 0, 46, 0.12); }
+
+/* ===== Мобильный бейдж: компактная плашка без вращения ===== */
+@media (max-width: 899px) {
+  .hero { padding-top: calc(var(--header-h) + 62px); }
+  .badge { width: auto; aspect-ratio: auto; top: calc(var(--header-h) + 14px); left: 20px; right: auto; display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 999px; box-shadow: 0 10px 30px -8px rgba(253, 0, 46, 0.7); }
+  .badge svg { display: none; }
+  .badge b { font-size: 1.15rem; background: #fff; color: var(--accent); border-radius: 999px; padding: 4px 10px; }
+  .badge::after { content: '2 пробные тренировки'; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+}
+
+/* ===== Видео ===== */
+.video-split { display: grid; gap: 28px; align-items: center; }
+.phone { position: relative; width: min(100%, 320px); aspect-ratio: 9 / 16; margin-inline: auto; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px -20px rgba(253, 0, 46, 0.45); background: #000; }
+.phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (min-width: 900px) { .video-split { grid-template-columns: 1fr auto; gap: 80px; } .phone { width: 340px; } }
+
+/* ===== Фото в шапке внутренних страниц ===== */
+.page-hero__img { position: absolute; inset: 0; z-index: -1; opacity: 0.28; }
+.page-hero__img img { width: 100%; height: 100%; object-fit: cover; }
+.page-hero__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 8%, rgba(10, 10, 12, 0.5) 70%, rgba(10, 10, 12, 0.25)), linear-gradient(180deg, transparent 60%, var(--bg)); }
+@media (min-width: 900px) { .page-hero__img { inset: 0 0 0 38%; opacity: 0.6; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%); } .page-hero__img::after { background: linear-gradient(180deg, transparent 70%, var(--bg)); } }
+/* мобильная плотность */
+@media (max-width: 640px) { .page-hero { padding-top: calc(var(--header-h) + 28px); } .page-hero p { font-size: 1rem; margin-top: 14px; } .section { padding-block: 48px; } }
+
+/* ===== Мобильное меню: полноэкранное, с каскадом ===== */
+.burger { width: 46px; height: 46px; background: var(--accent); border-color: transparent; box-shadow: 0 8px 24px -6px rgba(253, 0, 46, 0.7); }
+.mobile-menu { inset: 0; padding: calc(var(--header-h) + 8px) 20px 24px; justify-content: space-between; gap: 0; background: radial-gradient(600px 400px at 100% 0, rgba(253, 0, 46, 0.35), transparent 70%), rgba(10, 10, 12, 0.98); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); clip-path: circle(0 at calc(100% - 42px) 38px); transform: none; opacity: 1; visibility: hidden; transition: clip-path 0.7s var(--ease), visibility 0s 0.7s; }
+.mobile-menu.is-open { clip-path: circle(150% at calc(100% - 42px) 38px); visibility: visible; transition: clip-path 0.7s var(--ease), visibility 0s; }
+.mm__links { display: flex; flex-direction: column; }
+.mobile-menu .mm__links a { display: flex; align-items: baseline; gap: 14px; font-size: clamp(1.6rem, 7.4vw, 2.2rem); padding: 8px 0; border-bottom: 1px solid var(--line); opacity: 0; transform: translateX(-24px); transition: opacity 0.4s, transform 0.5s var(--ease), color 0.2s; }
+.mobile-menu .mm__links a small { font-family: var(--font-body); font-weight: 600; font-size: 0.7rem; color: var(--accent-2); letter-spacing: 0.1em; }
+.mobile-menu .mm__links a.router-link-active { color: var(--accent-2); }
+.mobile-menu.is-open .mm__links a, .mobile-menu.is-open .mm__foot { opacity: 1; transform: none; transition-delay: calc(0.18s + var(--i) * 0.045s); }
+.mm__foot { display: grid; gap: 14px; margin-top: 18px; opacity: 0; transform: translateY(16px); transition: opacity 0.4s, transform 0.5s var(--ease); }
+.mm__foot .btn { width: 100%; justify-content: center; margin: 0; }
+.mm__soc { display: flex; gap: 8px; flex-wrap: wrap; }
+.mobile-menu .mm__soc a { font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; text-transform: none; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; }
+.mm__foot p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+@media (min-width: 1100px) { .mobile-menu { display: none; } }
+@media (max-width: 640px) {
+  .grid--tight { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid--tight .card__body { padding: 16px; }
+  .grid--tight .card h3 { font-size: 1rem; }
+  .mobile-menu .mm__links a { font-size: clamp(1.35rem, 6vw, 1.8rem); padding: 5px 0; }
+  .mobile-menu { padding-bottom: 16px; }
 }

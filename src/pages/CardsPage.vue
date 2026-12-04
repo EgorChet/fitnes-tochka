@@ -24,7 +24,7 @@ const fmt = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' ')
 </script>
 
 <template>
-  <PageHero eyebrow="Клубные карты" lead="Годовые абонементы с безлимитным посещением в часы работы клуба. Стоимость коротких карт уточняйте в отделе продаж." :crumbs="[{ name: 'Карты', path: '/cards' }]">
+  <PageHero image="gym-machines.webp" eyebrow="Клубные карты" lead="Годовые абонементы с безлимитным посещением в часы работы клуба. Стоимость коротких карт уточняйте в отделе продаж." :crumbs="[{ name: 'Карты', path: '/cards' }]">
     <template #title>Выберите <em>карту</em></template>
   </PageHero>
 

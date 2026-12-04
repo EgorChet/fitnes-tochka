@@ -37,7 +37,17 @@ watch(open, (v) => {
     </div>
   </header>
   <div class="mobile-menu" :class="{ 'is-open': open }">
-    <router-link v-for="n in nav" :key="n.to" :to="n.to">{{ n.label }}</router-link>
-    <a class="btn" :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a>
+    <nav class="mm__links" aria-label="Мобильное меню">
+      <router-link v-for="(n, i) in nav" :key="n.to" :to="n.to" :style="{ '--i': i }"><small>{{ String(i + 1).padStart(2, '0') }}</small>{{ n.label }}</router-link>
+    </nav>
+    <div class="mm__foot" :style="{ '--i': nav.length }">
+      <a class="btn" :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a>
+      <div class="mm__soc">
+        <a :href="site.social.telegram" target="_blank" rel="noopener">Telegram</a>
+        <a :href="site.social.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a :href="site.social.vk" target="_blank" rel="noopener">ВКонтакте</a>
+      </div>
+      <p>{{ site.address.short }}</p>
+    </div>
   </div>
 </template>
