@@ -460,8 +460,8 @@ em { font-weight: inherit; }
 .ft-contacts { padding: 16px 0; color: var(--muted); font-size: 0.85rem; border-bottom: 1px solid var(--line); }
 .ft-contacts a { color: var(--text); font-weight: 600; }
 .site-footer .legal-line { padding-top: 16px; margin: 0; gap: 4px 16px; font-size: 0.74rem; }
-@media (min-width: 1000px) { .ft-top { grid-template-columns: auto 1fr auto; gap: 32px; } .ft-nav { justify-content: center; } .site-footer { padding-bottom: 28px; } }
-@media (max-width: 999px) { .ft-nav { display: none; } .ft-soc a { padding: 6px 12px; } .ft-top { gap: 14px; padding-bottom: 16px; } }
+@media (min-width: 1200px) { .ft-top { grid-template-columns: auto 1fr auto; gap: 32px; } .ft-nav { justify-content: center; } .site-footer { padding-bottom: 28px; } }
+@media (max-width: 1199px) { .ft-nav { display: none; } .ft-soc a { padding: 6px 12px; } .ft-top { gap: 14px; padding-bottom: 16px; } }
 
 /* Бейдж-плашка вместо вращающегося кольца (все экраны) */
 .badge { width: auto; aspect-ratio: auto; display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: 999px; background: rgba(20, 20, 24, 0.7); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(253, 0, 46, 0.6); box-shadow: 0 10px 40px -10px rgba(253, 0, 46, 0.6); top: calc(var(--header-h) + 24px); right: clamp(16px, 5vw, 80px); left: auto; }
@@ -559,3 +559,4 @@ em { font-weight: inherit; }
   .hero { min-height: 100svh; align-items: flex-end; padding-bottom: 104px; }
   .hero .hero__lead { -webkit-line-clamp: 4; line-clamp: 4; }
 }
+@media (min-width: 1200px) { .ft-nav { gap: 6px 13px; font-size: 0.86rem; flex-wrap: nowrap; white-space: nowrap; } .ft-soc a { padding: 6px 12px; } .ft-top { gap: 24px; } }

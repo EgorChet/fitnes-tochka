@@ -49,7 +49,9 @@ export function initAnalytics(router) {
     loadMetrika()
     // вся навигация — SPA, поэтому каждый переход после первой загрузки отправляем как просмотр
     router.afterEach((to, from) => {
-      if (from.fullPath !== to.fullPath && typeof window.ym === 'function') window.ym(YM_ID, 'hit', location.origin + to.fullPath, { title: document.title })
+      if (!from.matched.length || from.fullPath === to.fullPath) return // первый заход уже учтён начальным hit
+      // даём странице обновить title, потом шлём просмотр
+      setTimeout(() => typeof window.ym === 'function' && window.ym(YM_ID, 'hit', location.origin + to.fullPath, { title: document.title }), 200)
     })
     window.ym(YM_ID, 'hit', location.href)
   }
