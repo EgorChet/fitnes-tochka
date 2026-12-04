@@ -1,10 +1,18 @@
 <script setup>
 import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
+import { useHead } from '@unhead/vue'
+import oswaldCyr from '@fontsource-variable/oswald/files/oswald-cyrillic-wght-normal.woff2?url'
+import oswaldLat from '@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2?url'
+import interCyr from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url'
+import interLat from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import AppUpdateBanner from './components/AppUpdateBanner.vue'
 import { site } from './data/site.js'
+
+// Шрифты грузим заранее — меньше «прыжков» текста при загрузке
+useHead({ link: [oswaldCyr, oswaldLat, interCyr, interLat].map((href) => ({ rel: 'preload', as: 'font', type: 'font/woff2', href, crossorigin: 'anonymous' })) })
 
 const bar = ref(null)
 const route = useRoute()

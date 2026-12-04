@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useHead } from '@unhead/vue'
 import { useSeo, organizationLd } from '../composables/useSeo.js'
 import { site, img } from '../data/site.js'
 import { zones, news, tradeIn } from '../data/content.js'
@@ -10,6 +11,7 @@ import VideoShowcase from '../components/VideoShowcase.vue'
 import CountUp from '../components/CountUp.vue'
 import coaches from '../data/coaches.json'
 
+useHead({ link: [{ rel: 'preload', as: 'image', href: img('gym-hero-lite.webp'), fetchpriority: 'high' }] })
 useSeo({
   title: 'Фитнес-клуб в Косино и Новокосино — Фитнес Точка',
   description: 'Фитнес-клуб «Фитнес Точка» в Косино и Новокосино (Москва, ул. Салтыковская, 8): 90+ тренажёров, 30+ групповых программ, детский клуб, SPA. Две пробные тренировки за 0 ₽.',
@@ -22,10 +24,14 @@ const base = import.meta.env.BASE_URL
 // Видео подбираем на клиенте: на телефоне — вертикальная версия, иначе — горизонтальная.
 // Без JS и в пререндере видео не грузится, показывается постер.
 const heroSrc = ref(undefined)
-const heroPoster = img('gym-hero.webp')
+const heroPoster = img('gym-hero-lite.webp')
 onMounted(() => {
   const mobile = window.matchMedia('(max-width: 899px)').matches
-  heroSrc.value = `${base}video/${mobile ? 'hero-mobile' : 'hero'}.mp4`
+  const src = `${base}video/${mobile ? 'hero-mobile' : 'hero'}.mp4`
+  // Видео стартует после загрузки страницы, чтобы не отнимать канал у первых картинок и текста
+  const start = () => setTimeout(() => (heroSrc.value = src), 300)
+  if (document.readyState === 'complete') start()
+  else window.addEventListener('load', start, { once: true })
 })
 const latest = news.slice(0, 3)
 const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-treadmills', 'gym-machines'].map((n) => img(`${n}.webp`))
@@ -33,7 +39,7 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
 
 <template>
   <section class="hero">
-    <div class="hero__bg"><video class="hero__video" :src="heroSrc" :poster="heroPoster" autoplay muted loop playsinline preload="auto" aria-hidden="true" /><img :src="img('gym-hero.webp')" alt="Тренажёрный зал фитнес-клуба «Фитнес Точка»" width="1600" height="1067" fetchpriority="high" /></div>
+    <div class="hero__bg"><video class="hero__video" :src="heroSrc" :poster="heroPoster" autoplay muted loop playsinline preload="auto" aria-hidden="true" /><img :src="img('gym-hero-lite.webp')" alt="Тренажёрный зал фитнес-клуба «Фитнес Точка»" width="1600" height="1067" fetchpriority="high" /></div>
     <div class="container hero__inner">
       <div>
         <span class="eyebrow">Фитнес-клуб · Косино · Новокосино</span>
