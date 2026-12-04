@@ -1,4 +1,5 @@
 <script setup>
+import { goal } from '../lib/analytics.js'
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useSeo } from '../composables/useSeo.js'
@@ -39,6 +40,7 @@ function loadWidget() {
 }
 
 async function pay() {
+  goal('checkout_start')
   error.value = ''
   if (!name.value.trim() || phone.value.replace(/\D/g, '').length < 10 || !/^\S+@\S+\.\S+$/.test(email.value) || !agree.value) {
     error.value = 'Заполните ФИО, телефон, email и подтвердите согласие.'

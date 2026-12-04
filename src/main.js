@@ -1,4 +1,5 @@
 import { ViteSSG } from 'vite-ssg'
+import { initAnalytics } from './lib/analytics.js'
 import App from './App.vue'
 import './styles/main.css'
 
@@ -13,6 +14,7 @@ const routes = [
   { path: '/coaches/:slug', component: () => import('./pages/CoachPage.vue') },
   { path: '/cards', component: () => import('./pages/CardsPage.vue') },
   { path: '/checkout', component: () => import('./pages/CheckoutPage.vue') },
+  { path: '/thanks', component: () => import('./pages/ThanksPage.vue') },
   { path: '/payment/success', component: () => import('./pages/PaymentResultPage.vue'), props: { ok: true } },
   { path: '/payment/fail', component: () => import('./pages/PaymentResultPage.vue'), props: { ok: false } },
   { path: '/news', component: () => import('./pages/NewsPage.vue') },
@@ -57,8 +59,9 @@ export const createApp = ViteSSG(
       return { top: 0 }
     },
   },
-  ({ app, isClient }) => {
+  ({ app, router, isClient }) => {
     app.directive('reveal', reveal)
+    if (isClient) initAnalytics(router)
     if (isClient) {
       const el = document.getElementById('loader')
       if (el) {

@@ -1,6 +1,10 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { site } from '../data/site.js'
+import { goal } from '../lib/analytics.js'
+
+const router = useRouter()
 
 const props = defineProps({
   source: { type: String, default: 'Сайт' },
@@ -40,6 +44,7 @@ async function submit() {
       if (!res.ok) throw new Error(String(res.status))
       state.value = 'ok'
       name.value = phone.value = message.value = ''
+      done()
     } catch {
       state.value = 'error'
     }
@@ -48,6 +53,13 @@ async function submit() {
   // Без сервера заявка уходит в WhatsApp клуба с уже заполненным текстом
   window.open(`https://wa.me/${site.whatsappPhone}?text=${waText()}`, '_blank', 'noopener')
   state.value = 'ok'
+  done()
+}
+
+// успешная заявка → цель и страница «Спасибо»
+function done() {
+  goal('lead_form', { source: props.source })
+  router.push({ path: '/thanks', query: { from: props.source } })
 }
 </script>
 

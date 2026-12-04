@@ -1,8 +1,11 @@
 <script setup>
 import { useSeo } from '../composables/useSeo.js'
+import { onMounted } from 'vue'
 import { site } from '../data/site.js'
+import { goal } from '../lib/analytics.js'
 
 const props = defineProps({ ok: Boolean })
+onMounted(() => goal(props.ok ? 'payment_success' : 'payment_fail'))
 useSeo({ title: props.ok ? 'Оплата прошла успешно' : 'Оплата не прошла', description: 'Результат оплаты клубной карты.', path: props.ok ? '/payment/success' : '/payment/fail', noindex: true })
 </script>
 

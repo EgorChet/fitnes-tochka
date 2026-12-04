@@ -8,7 +8,7 @@ const PROD = new URL(SITE).hostname === 'fitnes-tochka.ru'
 const dist = 'dist'
 
 // Все страницы = папки с index.html (кроме служебных)
-const skip = new Set(['checkout', 'payment', '404'])
+const skip = new Set(['checkout', 'payment', 'thanks', '404'])
 const routes = []
 function walk(dir, rel = '') {
   for (const f of readdirSync(dir)) {
@@ -32,7 +32,7 @@ writeFileSync(join(dist, 'sitemap.xml'), xml)
 writeFileSync(
   join(dist, 'robots.txt'),
   PROD
-    ? `User-agent: *\nAllow: /\nDisallow: /checkout/\nDisallow: /payment/\n\nSitemap: ${SITE}/sitemap.xml\n`
+    ? `User-agent: *\nAllow: /\nDisallow: /checkout/\nDisallow: /payment/\nDisallow: /thanks/\n\nSitemap: ${SITE}/sitemap.xml\n`
     : `User-agent: *\nDisallow: /\n`,
 )
 
