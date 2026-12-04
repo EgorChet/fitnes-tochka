@@ -512,3 +512,20 @@ em { font-weight: inherit; }
 .mobile-bar.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
 /* Видео в шапке не обрезается по бокам на широких экранах: высота подстраивается под 16:9 */
 @media (min-width: 900px) { .hero { min-height: max(640px, min(100svh, 56.25vw)); } .hero__video, .hero__bg img { object-position: center; } }
+
+/* ===== Баннеры акций: целиком, без обрезки, с размытым фоном ===== */
+.banner { position: relative; overflow: hidden; background: #0f0f12; isolation: isolate; }
+.banner .banner__bg { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; object-fit: cover; filter: blur(26px) brightness(0.5) saturate(1.2); z-index: -1; transform: none; }
+.banner .banner__img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+.card:hover .banner .banner__img { transform: scale(1.03); }
+.post__cover.banner { aspect-ratio: 3 / 2; max-height: 70vh; border-radius: var(--radius); }
+.post__cover.banner .banner__img { object-fit: contain; }
+
+/* Условия акции — крупные карточки */
+.offers { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 0 0 28px; }
+.offer { position: relative; overflow: hidden; padding: 20px 20px 22px; border-radius: var(--radius); background: linear-gradient(160deg, rgba(253, 0, 46, 0.2), rgba(253, 0, 46, 0.04) 60%), var(--surface); border: 1px solid rgba(253, 0, 46, 0.35); }
+.offer b { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.05; color: #fff; margin-bottom: 8px; }
+.offer span { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.offer-cta { margin: 0 0 8px; }
+@media (min-width: 560px) { .offers--2, .offers--4 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .post { max-width: 860px; } }

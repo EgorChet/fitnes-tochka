@@ -20,7 +20,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', mon
   <section class="section" style="padding-top:0">
     <div class="container grid">
       <router-link v-for="(n, i) in news" :key="n.slug" v-reveal="(i % 3) * 70" class="card" :to="`/news/${n.slug}`">
-        <div class="card__media"><img :src="img(n.img)" :alt="n.title" loading="lazy" width="800" height="600" /></div>
+        <div class="card__media banner"><img class="banner__bg" :src="img(n.img)" alt="" aria-hidden="true" loading="lazy" width="800" height="600" /><img class="banner__img" :src="img(n.img)" :alt="n.title" loading="lazy" width="800" height="600" /></div>
         <div class="card__body"><span class="chip">{{ n.tag }}</span><h3>{{ n.title }}</h3><time :datetime="n.date">{{ fmt(n.date) }}</time></div>
       </router-link>
     </div>

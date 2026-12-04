@@ -41,7 +41,11 @@ if (post.value) {
     <section class="section" style="padding-top:0">
       <div class="container">
         <div class="post">
-          <div class="post__cover"><img :src="img(post.img)" :alt="post.title" width="1200" height="800" /></div>
+          <div class="post__cover banner"><img class="banner__bg" :src="img(post.img)" alt="" aria-hidden="true" width="1200" height="800" /><img class="banner__img" :src="img(post.img)" :alt="post.title" width="1200" height="800" /></div>
+          <div v-if="post.offers" class="offers" :class="`offers--${post.offers.length}`">
+            <div v-for="(o, i) in post.offers" :key="i" class="offer"><b>{{ o.big }}</b><span>{{ o.text }}</span></div>
+          </div>
+          <router-link v-if="post.tag === 'Акция'" class="btn offer-cta" to="/contacts#trial">Получить предложение</router-link>
           <template v-for="(b, i) in post.blocks" :key="i">
             <h2 v-if="b.h">{{ b.h }}</h2>
             <p v-if="b.p">{{ b.p }}</p>
