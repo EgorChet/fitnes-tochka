@@ -62,8 +62,8 @@ export const createApp = ViteSSG(
     if (isClient) {
       const el = document.getElementById('loader')
       if (el) {
-        const bar = el.querySelector('i')
-        const num = el.querySelector('span')
+        const bar = el
+        const num = el.querySelector('.ln b')
         const t0 = performance.now()
         const MIN = 1100
         let loaded = document.readyState === 'complete'
@@ -75,7 +75,7 @@ export const createApp = ViteSSG(
           num.textContent = Math.round(v * 100)
           if (v >= 1) {
             el.classList.add('done')
-            setTimeout(() => el.remove(), 1200)
+            setTimeout(() => el.remove(), 1500)
           } else requestAnimationFrame(tick)
         }
         requestAnimationFrame(tick)
