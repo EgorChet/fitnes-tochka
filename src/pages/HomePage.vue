@@ -23,7 +23,7 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
 
 <template>
   <section class="hero">
-    <div class="hero__bg"><img :src="img('gym-hero.webp')" alt="Тренажёрный зал фитнес-клуба «Фитнес Точка»" width="1600" height="1067" fetchpriority="high" /></div>
+    <div class="hero__bg"><video class="hero__video" :src="`${base}video/hero.mp4`" autoplay muted loop playsinline preload="auto" aria-hidden="true" /><img :src="img('gym-hero.webp')" alt="Тренажёрный зал фитнес-клуба «Фитнес Точка»" width="1600" height="1067" fetchpriority="high" /></div>
     <div class="container hero__inner">
       <div>
         <span class="eyebrow">Фитнес-клуб · Косино · Новокосино</span>
