@@ -529,3 +529,13 @@ em { font-weight: inherit; }
 .offer-cta { margin: 0 0 8px; }
 @media (min-width: 560px) { .offers--2, .offers--4 { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) { .post { max-width: 860px; } }
+
+/* ===== Мобильные плитки программ: свайп-карусель вместо огромных блоков ===== */
+@media (max-width: 899px) {
+  .bento { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 0 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .bento::-webkit-scrollbar { display: none; }
+  .bento .tile { flex: 0 0 76%; min-height: 340px; scroll-snap-align: start; scroll-margin-left: 20px; }
+  .tile::after { background: linear-gradient(180deg, transparent 15%, rgba(10, 10, 12, 0.95) 85%); }
+  .tile__body { padding: 18px; }
+  .tile__body p { font-size: 0.88rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
