@@ -469,3 +469,7 @@ em { font-weight: inherit; }
 .badge b { font-size: 1rem; background: var(--accent); color: #fff; border-radius: 999px; padding: 5px 12px; }
 .badge::after { content: '2 пробные тренировки'; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.02em; text-transform: none; color: #fff; }
 @media (max-width: 899px) { .badge { left: 20px; right: auto; top: calc(var(--header-h) + 14px); box-shadow: none; } }
+.hero::before { background: linear-gradient(90deg, rgba(10, 10, 12, 0.82) 0%, rgba(10, 10, 12, 0.45) 55%, rgba(10, 10, 12, 0.15) 100%), radial-gradient(900px 500px at 12% 80%, rgba(253, 0, 46, 0.3), transparent 60%), linear-gradient(180deg, rgba(10, 10, 12, 0.35) 0%, transparent 30%, var(--bg) 100%); z-index: 2; }
+.hero__inner, .badge { z-index: 3; position: relative; }
+.badge { position: absolute; }
+.hero .eyebrow { color: #ff5a73; }
