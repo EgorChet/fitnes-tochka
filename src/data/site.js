@@ -31,9 +31,9 @@ export const site = {
   },
   whatsappPhone: '79895730930',
   stats: [
-    { value: '90+', label: 'тренажёров' },
-    { value: '2 500', label: 'м² клуба' },
-    { value: '30+', label: 'групповых программ' },
+    { to: 90, suffix: '+', label: 'тренажёров' },
+    { to: 2500, suffix: ' м²', label: 'пространства клуба' },
+    { to: 30, suffix: '+', label: 'групповых программ' },
   ],
   // Онлайн-оплата: ключи берутся из окружения сборки (см. README)
   payments: {

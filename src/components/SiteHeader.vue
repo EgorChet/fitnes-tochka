@@ -22,7 +22,7 @@ watch(open, (v) => {
   <header class="site-header" :class="{ 'is-solid': solid, 'is-open': open }">
     <div class="container">
       <router-link class="logo" to="/" aria-label="Фитнес Точка — на главную">
-        <img :src="img('logo-white.svg')" alt="Фитнес Точка" width="240" height="28" />
+        <img :src="img('logo-white.svg')" alt="Фитнес Точка" width="320" height="37" />
       </router-link>
       <nav class="nav" aria-label="Основное меню">
         <router-link v-for="n in nav" :key="n.to" :to="n.to">{{ n.label }}</router-link>

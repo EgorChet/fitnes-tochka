@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL
     <div class="container">
       <div class="footer-grid">
         <div class="footer-logo">
-          <img :src="img('logo-white.svg')" alt="Фитнес Точка" width="260" height="30" loading="lazy" />
+          <img :src="img('logo-white.svg')" alt="Фитнес Точка" width="340" height="40" loading="lazy" />
           <p class="muted">{{ site.tagline }}.<br />Тренажёрный зал, групповые программы, детский клуб и SPA.</p>
         </div>
         <div>

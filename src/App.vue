@@ -1,10 +1,58 @@
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import { site } from './data/site.js'
+
+const bar = ref(null)
+let raf = 0
+const onScroll = () => {
+  if (raf) return
+  raf = requestAnimationFrame(() => {
+    raf = 0
+    const y = window.scrollY
+    document.documentElement.style.setProperty('--scroll', y)
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    if (bar.value) bar.value.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`
+  })
+}
+const SEL = '.card, .tile, .coach, .price'
+const move = (e) => {
+  const el = e.target.closest?.(SEL)
+  if (!el) return
+  const r = el.getBoundingClientRect()
+  const px = (e.clientX - r.left) / r.width
+  const py = (e.clientY - r.top) / r.height
+  el.style.setProperty('--rx', `${((px - 0.5) * 7).toFixed(2)}deg`)
+  el.style.setProperty('--ry', `${((0.5 - py) * 7).toFixed(2)}deg`)
+  el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`)
+  el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`)
+}
+const leave = (e) => {
+  const el = e.target.closest?.(SEL)
+  if (!el || el.contains(e.relatedTarget)) return
+  el.style.setProperty('--rx', '0deg')
+  el.style.setProperty('--ry', '0deg')
+}
+let fine = false
+onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+  fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (fine) {
+    document.addEventListener('pointermove', move, { passive: true })
+    document.addEventListener('pointerout', leave, { passive: true })
+  }
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  document.removeEventListener('pointermove', move)
+  document.removeEventListener('pointerout', leave)
+})
 </script>
 
 <template>
+  <div ref="bar" class="progress" aria-hidden="true" />
   <a class="visually-hidden" href="#main">Перейти к содержимому</a>
   <SiteHeader />
   <main id="main">

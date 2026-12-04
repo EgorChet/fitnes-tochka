@@ -5,6 +5,8 @@ import { zones, news, tradeIn } from '../data/content.js'
 import LeadForm from '../components/LeadForm.vue'
 import CtaBand from '../components/CtaBand.vue'
 import ReviewsSection from '../components/ReviewsSection.vue'
+import CountUp from '../components/CountUp.vue'
+import coaches from '../data/coaches.json'
 
 useSeo({
   title: 'Фитнес-клуб в Косино и Новокосино — Фитнес Точка',
@@ -31,10 +33,11 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
           <router-link class="btn btn--ghost" to="/schedule">Смотреть расписание</router-link>
         </div>
       </div>
-      <div class="stats">
-        <div v-for="s in site.stats" :key="s.label" class="stat"><b>{{ s.value }}</b><span>{{ s.label }}</span></div>
-      </div>
     </div>
+    <router-link class="badge" to="/contacts#trial" aria-label="Две пробные тренировки за 0 рублей">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs><text><textPath href="#circ" startOffset="0">2 ПРОБНЫЕ ТРЕНИРОВКИ • ЗА 0 ₽ • ПРИХОДИТЕ • </textPath></text></svg>
+      <b>0 ₽</b>
+    </router-link>
   </section>
 
   <div class="marquee" aria-hidden="true">
@@ -42,6 +45,13 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
       <span v-for="(m, i) in [...marquee, ...marquee]" :key="i">{{ m }}</span>
     </div>
   </div>
+
+  <section class="stats-band">
+    <div class="container stats-band__grid">
+      <div v-for="s in site.stats" :key="s.label" class="big-stat"><b><CountUp :to="s.to" :suffix="s.suffix" /></b><span>{{ s.label }}</span></div>
+      <div class="big-stat"><b><CountUp :to="coaches.length" /></b><span>тренеров в команде</span></div>
+    </div>
+  </section>
 
   <section class="section">
     <div class="container">
