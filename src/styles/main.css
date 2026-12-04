@@ -473,3 +473,38 @@ em { font-weight: inherit; }
 .hero__inner, .badge { z-index: 3; position: relative; }
 .badge { position: absolute; }
 .hero .eyebrow { color: #ff5a73; }
+
+/* ===== Мобильное меню: спокойное, без нумерации ===== */
+.mobile-menu { padding: calc(var(--header-h) + 4px) 20px 20px; }
+.mobile-menu .mm__links a { font-family: var(--font-body); font-size: 1.05rem; font-weight: 500; padding: 15px 2px; border-bottom: 1px solid var(--line); justify-content: space-between; align-items: center; color: var(--text); }
+.mobile-menu .mm__links a::after { content: '›'; color: var(--muted); font-size: 1.3rem; line-height: 1; }
+.mobile-menu .mm__links a.router-link-active { color: var(--accent-2); font-weight: 600; }
+.mobile-menu .mm__links a.router-link-active::after { color: var(--accent-2); }
+.mm__foot .btn { font-size: 0.95rem; }
+
+/* ===== Мобильный первый экран: компактнее ===== */
+@media (max-width: 899px) {
+  .hero { min-height: auto; padding-bottom: 96px; }
+  .hero .hero__lead { font-size: 0.98rem; margin-top: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hero .eyebrow { display: none; }
+  .hero__cta { margin-top: 20px; gap: 10px; }
+  .hero__cta .btn { padding: 13px 22px; font-size: 0.95rem; }
+  .hero__cta .btn--ghost { display: none; }
+  .hero h1 { margin-top: 0; }
+}
+
+/* ===== Мобильная плотность: списки программ — компактные строки ===== */
+@media (max-width: 640px) {
+  .grid > article.card { flex-direction: row; align-items: stretch; border-radius: 16px; }
+  .grid > article.card .card__media { flex: 0 0 104px; aspect-ratio: auto; }
+  .grid > article.card .card__body { padding: 12px 14px; gap: 4px; justify-content: center; }
+  .grid > article.card h3 { font-size: 1.02rem; }
+  .grid > article.card p { font-size: 0.84rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .grid > article.card .chip { align-self: flex-start; font-size: 0.68rem; padding: 3px 9px; }
+  .grid { gap: 10px; }
+  .vshow__facts { display: none; }
+  .vshow { padding: 40px 0; }
+  .vshow__grid { gap: 24px; }
+  .vshow__phone { width: min(100%, 260px); }
+  .mobile-menu .mm__links a { padding: 12px 2px; }
+}

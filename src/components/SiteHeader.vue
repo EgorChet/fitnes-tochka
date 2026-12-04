@@ -1,4 +1,5 @@
 <script setup>
+import SocialIcon from './SocialIcon.vue'
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { nav, site, img } from '../data/site.js'
@@ -38,14 +39,14 @@ watch(open, (v) => {
   </header>
   <div class="mobile-menu" :class="{ 'is-open': open }">
     <nav class="mm__links" aria-label="Мобильное меню">
-      <router-link v-for="(n, i) in nav" :key="n.to" :to="n.to" :style="{ '--i': i }"><small>{{ String(i + 1).padStart(2, '0') }}</small>{{ n.label }}</router-link>
+      <router-link v-for="(n, i) in nav" :key="n.to" :to="n.to" :style="{ '--i': i }">{{ n.label }}</router-link>
     </nav>
     <div class="mm__foot" :style="{ '--i': nav.length }">
       <a class="btn" :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a>
       <div class="mm__soc">
-        <a :href="site.social.telegram" target="_blank" rel="noopener">Telegram</a>
-        <a :href="site.social.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-        <a :href="site.social.vk" target="_blank" rel="noopener">ВКонтакте</a>
+        <a :href="site.social.telegram" target="_blank" rel="noopener"><SocialIcon name="telegram" />Telegram</a>
+        <a :href="site.social.whatsapp" target="_blank" rel="noopener"><SocialIcon name="whatsapp" />WhatsApp</a>
+        <a :href="site.social.vk" target="_blank" rel="noopener"><SocialIcon name="vk" />ВКонтакте</a>
       </div>
       <p>{{ site.address.short }}</p>
     </div>

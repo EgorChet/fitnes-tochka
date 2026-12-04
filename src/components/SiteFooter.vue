@@ -1,4 +1,5 @@
 <script setup>
+import SocialIcon from './SocialIcon.vue'
 import { nav, site, img } from '../data/site.js'
 const year = new Date().getFullYear()
 const base = import.meta.env.BASE_URL
@@ -13,9 +14,9 @@ const base = import.meta.env.BASE_URL
           <router-link v-for="n in nav" :key="n.to" :to="n.to">{{ n.label }}</router-link>
         </nav>
         <div class="ft-soc">
-          <a :href="site.social.telegram" target="_blank" rel="noopener">Telegram</a>
-          <a :href="site.social.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-          <a :href="site.social.vk" target="_blank" rel="noopener">ВКонтакте</a>
+          <a :href="site.social.telegram" target="_blank" rel="noopener"><SocialIcon name="telegram" />Telegram</a>
+          <a :href="site.social.whatsapp" target="_blank" rel="noopener"><SocialIcon name="whatsapp" />WhatsApp</a>
+          <a :href="site.social.vk" target="_blank" rel="noopener"><SocialIcon name="vk" />ВКонтакте</a>
           <a :href="site.social.maps" target="_blank" rel="noopener">Яндекс Карты</a>
         </div>
       </div>

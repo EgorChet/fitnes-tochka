@@ -65,15 +65,13 @@ export const createApp = ViteSSG(
         const bar = el
         const num = el.querySelector('.ln b')
         const t0 = performance.now()
-        const MIN = 1100
-        let loaded = document.readyState === 'complete'
-        window.addEventListener('load', () => (loaded = true))
+        const MIN = 1300
         const tick = (t) => {
           const p = Math.min((t - t0) / MIN, 1)
-          const v = loaded ? p : Math.min(p, 0.9)
+          const v = 1 - Math.pow(1 - p, 2.2)
           bar.style.setProperty('--p', v)
           num.textContent = Math.round(v * 100)
-          if (v >= 1) {
+          if (p >= 1) {
             el.classList.add('done')
             setTimeout(() => el.remove(), 1500)
           } else requestAnimationFrame(tick)

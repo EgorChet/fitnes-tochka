@@ -1,4 +1,5 @@
 <script setup>
+import { ref, onMounted } from 'vue'
 import { useSeo, organizationLd } from '../composables/useSeo.js'
 import { site, img } from '../data/site.js'
 import { zones, news, tradeIn } from '../data/content.js'
@@ -18,13 +19,22 @@ useSeo({
 
 const marquee = ['Тренажёрный зал', 'Групповые программы', 'Детский клуб', 'Сауна и хаммам', 'Бойцовский клуб', 'Сайкл', 'Пилатес', 'Персональные тренировки']
 const base = import.meta.env.BASE_URL
+// Видео подбираем на клиенте: на телефоне — вертикальная версия, иначе — горизонтальная.
+// Без JS и в пререндере видео не грузится, показывается постер.
+const heroSrc = ref(undefined)
+const heroPoster = ref(img('gym-hero.webp'))
+onMounted(() => {
+  const mobile = window.matchMedia('(max-width: 899px)').matches
+  heroSrc.value = `${base}video/${mobile ? 'hero-mobile' : 'hero'}.mp4`
+  if (mobile) heroPoster.value = `${base}video/poster-mobile.webp`
+})
 const latest = news.slice(0, 3)
 const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-treadmills', 'gym-machines'].map((n) => img(`${n}.webp`))
 </script>
 
 <template>
   <section class="hero">
-    <div class="hero__bg"><video class="hero__video" :src="`${base}video/hero.mp4`" :poster="img('gym-hero.webp')" autoplay muted loop playsinline preload="auto" aria-hidden="true" /><img :src="img('gym-hero.webp')" alt="Тренажёрный зал фитнес-клуба «Фитнес Точка»" width="1600" height="1067" fetchpriority="high" /></div>
+    <div class="hero__bg"><video class="hero__video" :src="heroSrc" :poster="heroPoster" autoplay muted loop playsinline preload="auto" aria-hidden="true" /><img :src="img('gym-hero.webp')" alt="Тренажёрный зал фитнес-клуба «Фитнес Точка»" width="1600" height="1067" fetchpriority="high" /></div>
     <div class="container hero__inner">
       <div>
         <span class="eyebrow">Фитнес-клуб · Косино · Новокосино</span>

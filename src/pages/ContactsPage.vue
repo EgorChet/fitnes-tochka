@@ -1,4 +1,5 @@
 <script setup>
+import SocialIcon from '../components/SocialIcon.vue'
 import { useSeo, organizationLd } from '../composables/useSeo.js'
 import { site } from '../data/site.js'
 import PageHero from '../components/PageHero.vue'
@@ -25,9 +26,9 @@ useSeo({
         <div class="contact-item"><small>Отдел продаж</small><a :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a></div>
         <div class="contact-item"><small>Email</small><a :href="`mailto:${site.email}`">{{ site.email }}</a></div>
         <div class="socials">
-          <a class="btn btn--ghost btn--sm" :href="site.social.telegram" target="_blank" rel="noopener">Telegram</a>
-          <a class="btn btn--ghost btn--sm" :href="site.social.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="btn btn--ghost btn--sm" :href="site.social.vk" target="_blank" rel="noopener">ВКонтакте</a>
+          <a class="btn btn--ghost btn--sm" :href="site.social.telegram" target="_blank" rel="noopener"><SocialIcon name="telegram" />Telegram</a>
+          <a class="btn btn--ghost btn--sm" :href="site.social.whatsapp" target="_blank" rel="noopener"><SocialIcon name="whatsapp" />WhatsApp</a>
+          <a class="btn btn--ghost btn--sm" :href="site.social.vk" target="_blank" rel="noopener"><SocialIcon name="vk" />ВКонтакте</a>
         </div>
       </div>
       <div id="trial" class="lead">
