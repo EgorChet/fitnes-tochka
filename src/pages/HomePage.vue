@@ -23,7 +23,7 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
 
 <template>
   <section class="hero">
-    <div class="hero__bg"><video class="hero__video" :src="`${base}video/hero.mp4`" autoplay muted loop playsinline preload="auto" aria-hidden="true" /><img :src="img('gym-hero.webp')" alt="Тренажёрный зал фитнес-клуба «Фитнес Точка»" width="1600" height="1067" fetchpriority="high" /></div>
+    <div class="hero__bg"><img :src="img('gym-hero.webp')" alt="Тренажёрный зал фитнес-клуба «Фитнес Точка»" width="1600" height="1067" fetchpriority="high" /></div>
     <div class="container hero__inner">
       <div>
         <span class="eyebrow">Фитнес-клуб · Косино · Новокосино</span>
@@ -51,6 +51,20 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
     <div class="container stats-band__grid">
       <div v-for="s in site.stats" :key="s.label" class="big-stat"><b><CountUp :to="s.to" :suffix="s.suffix" /></b><span>{{ s.label }}</span></div>
       <div class="big-stat"><b><CountUp :to="coaches.length" /></b><span>тренеров в команде</span></div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container video-split">
+      <div v-reveal>
+        <span class="eyebrow">Видео</span>
+        <h2>Загляни <em>внутрь клуба</em></h2>
+        <p style="margin-top:20px">Посмотрите, как выглядят залы, студии и атмосфера «Фитнес Точки» — а потом приходите на пробное занятие.</p>
+        <router-link class="btn" to="/contacts#trial">Записаться на пробное</router-link>
+      </div>
+      <div v-reveal="120" class="phone">
+        <video :src="`${base}video/fitnes-tochka.mp4`" :poster="`${base}video/poster.webp`" controls controlslist="nodownload" playsinline preload="none" width="1080" height="1920" />
+      </div>
     </div>
   </section>
 
