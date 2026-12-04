@@ -462,3 +462,10 @@ em { font-weight: inherit; }
 .site-footer .legal-line { padding-top: 16px; margin: 0; gap: 4px 16px; font-size: 0.74rem; }
 @media (min-width: 1000px) { .ft-top { grid-template-columns: auto 1fr auto; gap: 32px; } .ft-nav { justify-content: center; } .site-footer { padding-bottom: 28px; } }
 @media (max-width: 999px) { .ft-nav { display: none; } .ft-soc a { padding: 6px 12px; } .ft-top { gap: 14px; padding-bottom: 16px; } }
+
+/* Бейдж-плашка вместо вращающегося кольца (все экраны) */
+.badge { width: auto; aspect-ratio: auto; display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: 999px; background: rgba(20, 20, 24, 0.7); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(253, 0, 46, 0.6); box-shadow: 0 10px 40px -10px rgba(253, 0, 46, 0.6); top: calc(var(--header-h) + 24px); right: clamp(16px, 5vw, 80px); left: auto; }
+.badge:hover { transform: translateY(-2px); }
+.badge b { font-size: 1rem; background: var(--accent); color: #fff; border-radius: 999px; padding: 5px 12px; }
+.badge::after { content: '2 пробные тренировки'; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.02em; text-transform: none; color: #fff; }
+@media (max-width: 899px) { .badge { left: 20px; right: auto; top: calc(var(--header-h) + 14px); box-shadow: none; } }

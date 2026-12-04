@@ -17,13 +17,14 @@ useSeo({
 })
 
 const marquee = ['Тренажёрный зал', 'Групповые программы', 'Детский клуб', 'Сауна и хаммам', 'Бойцовский клуб', 'Сайкл', 'Пилатес', 'Персональные тренировки']
+const base = import.meta.env.BASE_URL
 const latest = news.slice(0, 3)
 const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-treadmills', 'gym-machines'].map((n) => img(`${n}.webp`))
 </script>
 
 <template>
   <section class="hero">
-    <div class="hero__bg"><img :src="img('gym-hero.webp')" alt="Тренажёрный зал фитнес-клуба «Фитнес Точка»" width="1600" height="1067" fetchpriority="high" /></div>
+    <div class="hero__bg"><video class="hero__video" :src="`${base}video/hero.mp4`" :poster="img('gym-hero.webp')" autoplay muted loop playsinline preload="auto" aria-hidden="true" /><img :src="img('gym-hero.webp')" alt="Тренажёрный зал фитнес-клуба «Фитнес Точка»" width="1600" height="1067" fetchpriority="high" /></div>
     <div class="container hero__inner">
       <div>
         <span class="eyebrow">Фитнес-клуб · Косино · Новокосино</span>
@@ -36,7 +37,6 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
       </div>
     </div>
     <router-link class="badge" to="/contacts#trial" aria-label="Две пробные тренировки за 0 рублей">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs><text><textPath href="#circ" startOffset="0">2 ПРОБНЫЕ ТРЕНИРОВКИ • ЗА 0 ₽ • ПРИХОДИТЕ • </textPath></text></svg>
       <b>0 ₽</b>
     </router-link>
   </section>
