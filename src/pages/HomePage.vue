@@ -5,6 +5,7 @@ import { zones, news, tradeIn } from '../data/content.js'
 import LeadForm from '../components/LeadForm.vue'
 import CtaBand from '../components/CtaBand.vue'
 import ReviewsSection from '../components/ReviewsSection.vue'
+import VideoShowcase from '../components/VideoShowcase.vue'
 import CountUp from '../components/CountUp.vue'
 import coaches from '../data/coaches.json'
 
@@ -16,7 +17,6 @@ useSeo({
 })
 
 const marquee = ['Тренажёрный зал', 'Групповые программы', 'Детский клуб', 'Сауна и хаммам', 'Бойцовский клуб', 'Сайкл', 'Пилатес', 'Персональные тренировки']
-const base = import.meta.env.BASE_URL
 const latest = news.slice(0, 3)
 const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-treadmills', 'gym-machines'].map((n) => img(`${n}.webp`))
 </script>
@@ -54,19 +54,7 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
     </div>
   </section>
 
-  <section class="section section--alt">
-    <div class="container video-split">
-      <div v-reveal>
-        <span class="eyebrow">Видео</span>
-        <h2>Загляни <em>внутрь клуба</em></h2>
-        <p style="margin-top:20px">Посмотрите, как выглядят залы, студии и атмосфера «Фитнес Точки» — а потом приходите на пробное занятие.</p>
-        <router-link class="btn" to="/contacts#trial">Записаться на пробное</router-link>
-      </div>
-      <div v-reveal="120" class="phone">
-        <video :src="`${base}video/fitnes-tochka.mp4`" :poster="`${base}video/poster.webp`" controls controlslist="nodownload" playsinline preload="none" width="1080" height="1920" />
-      </div>
-    </div>
-  </section>
+  <VideoShowcase />
 
   <section class="section">
     <div class="container">

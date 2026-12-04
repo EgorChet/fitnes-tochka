@@ -7,41 +7,27 @@ const base = import.meta.env.BASE_URL
 <template>
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-logo">
-          <img :src="img('logo-white.svg')" alt="Фитнес Точка" width="340" height="40" loading="lazy" />
-          <p class="muted">{{ site.tagline }}.<br />Тренажёрный зал, групповые программы, детский клуб и SPA.</p>
-        </div>
-        <div>
-          <h4>Разделы</h4>
-          <ul>
-            <li v-for="n in nav" :key="n.to"><router-link :to="n.to">{{ n.label }}</router-link></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Контакты</h4>
-          <ul>
-            <li>{{ site.address.locality }}, {{ site.address.street }}</li>
-            <li>Рецепция: <a :href="`tel:${site.phones.reception.href}`">{{ site.phones.reception.label }}</a></li>
-            <li>Отдел продаж: <a :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a></li>
-            <li><a :href="`mailto:${site.email}`">{{ site.email }}</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Мы на связи</h4>
-          <ul>
-            <li><a :href="site.social.telegram" target="_blank" rel="noopener">Telegram</a></li>
-            <li><a :href="site.social.whatsapp" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a :href="site.social.vk" target="_blank" rel="noopener">ВКонтакте</a></li>
-            <li><a :href="site.social.maps" target="_blank" rel="noopener">Мы на Яндекс Картах</a></li>
-          </ul>
+      <div class="ft-top">
+        <router-link to="/" class="ft-logo" aria-label="Фитнес Точка — на главную"><img :src="img('logo-white.svg')" alt="Фитнес Точка" width="220" height="26" loading="lazy" /></router-link>
+        <nav class="ft-nav" aria-label="Разделы сайта">
+          <router-link v-for="n in nav" :key="n.to" :to="n.to">{{ n.label }}</router-link>
+        </nav>
+        <div class="ft-soc">
+          <a :href="site.social.telegram" target="_blank" rel="noopener">Telegram</a>
+          <a :href="site.social.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <a :href="site.social.vk" target="_blank" rel="noopener">ВКонтакте</a>
+          <a :href="site.social.maps" target="_blank" rel="noopener">Яндекс Карты</a>
         </div>
       </div>
+      <div class="ft-contacts">
+        <span>{{ site.address.locality }}, {{ site.address.street }}</span>
+        <span>Рецепция <a :href="`tel:${site.phones.reception.href}`">{{ site.phones.reception.label }}</a></span>
+        <span>Продажи <a :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a></span>
+        <a :href="`mailto:${site.email}`">{{ site.email }}</a>
+      </div>
       <div class="legal-line">
-        <span>© {{ year }} {{ site.name }}</span>
-        <span>{{ site.legalName }}, ИНН {{ site.inn }}, КПП {{ site.kpp }}</span>
-        <span>{{ site.address.postalCode }}, {{ site.address.locality }}, {{ site.address.street }}</span>
-        <router-link to="/privacy">Политика конфиденциальности</router-link>
+        <span>© {{ year }} {{ site.name }} · {{ site.legalName }}, ИНН {{ site.inn }}, КПП {{ site.kpp }}</span>
+        <router-link to="/privacy">Конфиденциальность</router-link>
         <router-link to="/consent">Согласие на обработку данных</router-link>
         <a :href="`${base}docs/pravila-kluba.pdf`" target="_blank" rel="noopener">Правила клуба</a>
         <a :href="`${base}docs/prilozhenie-k-dogovoru.docx`" target="_blank" rel="noopener">Приложение к договору</a>
