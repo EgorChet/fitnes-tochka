@@ -1,6 +1,7 @@
 <script setup>
 import { nav, site, img } from '../data/site.js'
 const year = new Date().getFullYear()
+const base = import.meta.env.BASE_URL
 </script>
 
 <template>
@@ -42,6 +43,8 @@ const year = new Date().getFullYear()
         <span>{{ site.address.postalCode }}, {{ site.address.locality }}, {{ site.address.street }}</span>
         <router-link to="/privacy">Политика конфиденциальности</router-link>
         <router-link to="/consent">Согласие на обработку данных</router-link>
+        <a :href="`${base}docs/pravila-kluba.pdf`" target="_blank" rel="noopener">Правила клуба</a>
+        <a :href="`${base}docs/prilozhenie-k-dogovoru.docx`" target="_blank" rel="noopener">Приложение к договору</a>
       </div>
     </div>
   </footer>

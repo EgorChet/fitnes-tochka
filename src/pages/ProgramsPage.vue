@@ -1,13 +1,14 @@
 <script setup>
 import { useSeo } from '../composables/useSeo.js'
 import { img } from '../data/site.js'
-import { programs } from '../data/content.js'
+import { programs as base, programsExtra, personalPrograms } from '../data/content.js'
 import PageHero from '../components/PageHero.vue'
 import CtaBand from '../components/CtaBand.vue'
 
+const programs = [...base, ...programsExtra]
 useSeo({
   title: 'Групповые программы',
-  description: 'Групповые программы в «Фитнес Точке»: сайкл, бокс, памп, пилатес, йога, стретчинг, степ, зумба, тай-бо, функционал и другие. Занятия для любого уровня подготовки, Косино и Новокосино.',
+  description: 'Групповые и персональные программы в «Фитнес Точке»: сайкл, бокс, памп, пилатес, йога, стретчинг, степ, зумба, тай-бо, функционал, кроссфит, пауэрлифтинг, тайский бокс, TRX, персональные тренировки. Занятия для любого уровня подготовки, Косино и Новокосино.',
   path: '/programs',
   crumbs: [{ name: 'Программы', path: '/programs' }],
 })
@@ -23,6 +24,13 @@ useSeo({
         <article v-for="(p, i) in programs" :key="p.title" v-reveal="(i % 4) * 70" class="card">
           <div class="card__media"><img :src="img(p.img)" :alt="`Групповая программа: ${p.title}`" loading="lazy" width="800" height="600" /></div>
           <div class="card__body"><span class="chip chip--plain">{{ p.level }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></div>
+        </article>
+      </div>
+      <div class="section-head" style="margin-top:80px"><div><span class="eyebrow">Тренажёрный зал</span><h2>Персональные тренировки <em>и малые группы</em></h2></div><p>Индивидуальная работа с тренером и направления для силы, выносливости и результата.</p></div>
+      <div class="grid">
+        <article v-for="(p, i) in personalPrograms" :key="p.title" v-reveal="(i % 4) * 70" class="card">
+          <div class="card__media"><img :src="img(p.img)" :alt="p.title" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body"><span v-if="p.level" class="chip chip--plain">{{ p.level }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></div>
         </article>
       </div>
       <p class="muted" style="margin-top:36px">Время занятий — в <router-link class="link-arrow" to="/schedule">расписании</router-link>.</p>
