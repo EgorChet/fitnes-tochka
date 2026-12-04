@@ -553,3 +553,9 @@ em { font-weight: inherit; }
   .cta-band h2 { max-width: none; margin-bottom: 10px; }
   .cta-band p { font-size: 0.95rem; }
 }
+
+/* Мобильный первый экран — на всю высоту экрана, текст внизу над видео */
+@media (max-width: 899px) {
+  .hero { min-height: 100svh; align-items: flex-end; padding-bottom: 104px; }
+  .hero .hero__lead { -webkit-line-clamp: 4; line-clamp: 4; }
+}
