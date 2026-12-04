@@ -508,3 +508,5 @@ em { font-weight: inherit; }
   .vshow__phone { width: min(100%, 260px); }
   .mobile-menu .mm__links a { padding: 12px 2px; }
 }
+.mobile-bar { transition: transform 0.4s var(--ease), opacity 0.3s; }
+.mobile-bar.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }

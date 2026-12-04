@@ -1,11 +1,32 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute } from 'vue-router'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import AppUpdateBanner from './components/AppUpdateBanner.vue'
 import { site } from './data/site.js'
 
 const bar = ref(null)
+const route = useRoute()
+
+// Плавающая плашка «Позвонить / Пробное занятие» показывается только если
+// на экране нет другой записи на пробное (кнопка, форма, баннер) — чтобы не дублировать.
+const barHidden = ref(false)
+const TRIAL_SEL = 'main a[href*="#trial"], main .lead, main .cta-band'
+let io = null
+const visible = new Set()
+const watchTrial = () => {
+  io?.disconnect()
+  visible.clear()
+  barHidden.value = false
+  if (typeof IntersectionObserver === 'undefined') return
+  io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)
+    barHidden.value = visible.size > 0
+  })
+  document.querySelectorAll(TRIAL_SEL).forEach((el) => io.observe(el))
+}
+watch(() => route.fullPath, () => nextTick(() => setTimeout(watchTrial, 350)))
 let raf = 0
 const onScroll = () => {
   if (raf) return
@@ -39,6 +60,7 @@ let fine = false
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
+  setTimeout(watchTrial, 350)
   fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (fine) {
     document.addEventListener('pointermove', move, { passive: true })
@@ -46,6 +68,7 @@ onMounted(() => {
   }
 })
 onBeforeUnmount(() => {
+  io?.disconnect()
   window.removeEventListener('scroll', onScroll)
   document.removeEventListener('pointermove', move)
   document.removeEventListener('pointerout', leave)
@@ -61,7 +84,7 @@ onBeforeUnmount(() => {
   </main>
   <SiteFooter />
   <AppUpdateBanner />
-  <div class="mobile-bar">
+  <div class="mobile-bar" :class="{ 'is-hidden': barHidden }">
     <a class="btn btn--ghost btn--sm" :href="`tel:${site.phones.sales.href}`">Позвонить</a>
     <router-link class="btn btn--sm" to="/contacts#trial">Пробное занятие</router-link>
   </div>
