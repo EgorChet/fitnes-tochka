@@ -41,6 +41,8 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
     </router-link>
   </section>
 
+  <VideoShowcase />
+
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track">
       <span v-for="(m, i) in [...marquee, ...marquee]" :key="i">{{ m }}</span>
@@ -53,8 +55,6 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
       <div class="big-stat"><b><CountUp :to="coaches.length" /></b><span>тренеров в команде</span></div>
     </div>
   </section>
-
-  <VideoShowcase />
 
   <section class="section">
     <div class="container">

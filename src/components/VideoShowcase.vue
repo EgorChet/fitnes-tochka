@@ -26,7 +26,7 @@ const play = () => {
       </div>
       <div v-reveal="120" class="vshow__stage">
         <div class="vshow__phone" :class="{ 'is-playing': playing }">
-          <video ref="v" :src="`${base}video/fitnes-tochka.mp4`" :poster="`${base}video/poster.webp`" :controls="playing" controlslist="nodownload" playsinline preload="none" width="1080" height="1920" @ended="playing = false" />
+          <video ref="v" :src="`${base}video/fitnes-tochka.mp4`" :poster="`${base}video/poster.webp`" :controls="playing" controlslist="nodownload" playsinline preload="metadata" width="1080" height="1920" @ended="playing = false" />
           <button v-if="!playing" class="vshow__play" aria-label="Смотреть видео" @click="play"><i /></button>
         </div>
         <span class="vshow__chip vshow__chip--a">Тренажёрный зал</span>
