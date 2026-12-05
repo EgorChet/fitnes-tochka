@@ -65,22 +65,15 @@ export const createApp = ViteSSG(
     if (isClient) {
       const el = document.getElementById('loader')
       if (el) {
-        const bar = el
-        const num = el.querySelector('.ln b')
         const t0 = performance.now()
-        const MIN = 1300
-        const tick = (t) => {
-          const p = Math.min((t - t0) / MIN, 1)
-          const v = 1 - Math.pow(1 - p, 2.2)
-          bar.style.setProperty('--p', v)
-          num.textContent = Math.round(v * 100)
-          if (p >= 1) {
-            el.classList.add('done')
-            setTimeout(() => el.remove(), 1500)
-          } else requestAnimationFrame(tick)
+        const MIN = 1500
+        const finish = () => {
+          if (el.classList.contains('done')) return
+          el.classList.add('done')
+          setTimeout(() => el.remove(), 1100)
         }
-        requestAnimationFrame(tick)
-        setTimeout(() => el.classList.add('done'), 6000)
+        setTimeout(finish, Math.max(0, MIN - (performance.now() - t0)))
+        setTimeout(finish, 5000)
       }
     }
   },
