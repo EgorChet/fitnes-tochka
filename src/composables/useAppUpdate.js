@@ -38,7 +38,7 @@ export function useAppUpdate() {
   const onVisible = () => document.visibilityState === 'visible' && check()
 
   onMounted(() => {
-    window.setTimeout(check, 20000) // не мешаем загрузке: первая проверка версии позже
+    // первая проверка не нужна: страница только что загружена. Дальше — при возврате на вкладку и раз в 5 минут
     document.addEventListener('visibilitychange', onVisible)
     timer = window.setInterval(check, 5 * 60 * 1000)
   })
