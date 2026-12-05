@@ -29,10 +29,20 @@ const heroPoster = img('gym-hero-lite.webp')
 onMounted(() => {
   const mobile = window.matchMedia('(max-width: 899px)').matches
   const src = `${base}video/${mobile ? 'hero-mobile' : 'hero'}.mp4`
-  // Видео стартует после загрузки страницы, чтобы не отнимать канал у первых картинок и текста
-  const start = () => setTimeout(() => (heroSrc.value = src), 300)
-  if (document.readyState === 'complete') start()
-  else window.addEventListener('load', start, { once: true })
+  // Видео не отнимает канал у текста и картинок: на телефоне стартует после первого касания/прокрутки (или через 8 с),
+  // на компьютере — после загрузки страницы. Экономия трафика и быстрый первый экран.
+  const saveData = navigator.connection && navigator.connection.saveData
+  if (saveData) return
+  let started = false
+  const start = () => { if (!started) { started = true; heroSrc.value = src } }
+  const arm = () => {
+    if (!mobile) return setTimeout(start, 300)
+    const evs = ['touchstart', 'scroll', 'pointerdown']
+    evs.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }))
+    setTimeout(start, 8000)
+  }
+  if (document.readyState === 'complete') arm()
+  else window.addEventListener('load', arm, { once: true })
 })
 const latest = news.slice(0, 3)
 const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-treadmills', 'gym-machines'].map((n) => img(`${n}.webp`))
