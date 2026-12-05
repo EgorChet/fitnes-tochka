@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { site } from '../data/site.js'
-import { goal } from '../lib/analytics.js'
+import { goal, attribution, attributionLine } from '../lib/analytics.js'
 
 const router = useRouter()
 
@@ -25,7 +25,8 @@ const waText = () =>
   encodeURIComponent(
     `Здравствуйте! Заявка с сайта (${props.source}).\nИмя: ${name.value}\nТелефон: ${phone.value}` +
       (props.note ? `\n${props.note}` : '') +
-      (message.value ? `\nСообщение: ${message.value}` : ''),
+      (message.value ? `\nСообщение: ${message.value}` : '') +
+      (attributionLine() ? `\n(${attributionLine()})` : ''),
   )
 
 async function submit() {
@@ -39,7 +40,7 @@ async function submit() {
       const res = await fetch(site.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.value, phone: phone.value, message: message.value, source: props.source, note: props.note, page: location.href }),
+        body: JSON.stringify({ name: name.value, phone: phone.value, message: message.value, source: props.source, note: props.note, page: location.href, attribution: attribution() }),
       })
       if (!res.ok) throw new Error(String(res.status))
       state.value = 'ok'

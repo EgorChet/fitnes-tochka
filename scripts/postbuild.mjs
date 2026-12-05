@@ -43,3 +43,4 @@ else if (existsSync(join(dist, 'index.html'))) copyFileSync(join(dist, 'index.ht
 if (process.env.CNAME) writeFileSync(join(dist, 'CNAME'), process.env.CNAME + '\n')
 writeFileSync(join(dist, '.nojekyll'), '')
 console.log(`sitemap: ${routes.length} pages, robots: ${PROD ? 'open' : 'closed (staging)'}`)
+await import('./seo-extras.mjs')

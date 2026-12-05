@@ -5,7 +5,7 @@ const YM_ID = Number(import.meta.env.VITE_YM_ID) || 0
 
 export const goal = (name, params) => {
   if (typeof window === 'undefined') return
-  if (YM_ID && typeof window.ym === 'function') window.ym(YM_ID, 'reachGoal', name, params)
+  if (YM_ID && typeof window.ym === 'function') window.ym(YM_ID, 'reachGoal', name, { ...params, ...(() => { const a = attribution(); return a.utm_campaign ? { utm_campaign: a.utm_campaign } : {} })() })
   else if (import.meta.env.DEV) console.info('[goal]', name, params || '')
 }
 
@@ -33,7 +33,52 @@ const CLICK_GOALS = [
   [/yandex\.ru\/maps/i, 'maps_click'],
 ]
 
+// ---- Источник визита: utm_* / yclid / реферер. Хранится только в sessionStorage вкладки,
+// попадает в заявку (чтобы менеджер видел «Директ / кампания / ключ») и в параметры целей.
+const ATTR_KEY = 'attr_v1'
+const CLICK_IDS = ['yclid', 'ymclid', 'gclid']
+const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+
+function detectOrganic(ref) {
+  if (!ref) return { source: 'direct', medium: 'none' }
+  let host = ''
+  try { host = new URL(ref).hostname.replace(/^www\./, '') } catch { return { source: 'direct', medium: 'none' } }
+  if (host === location.hostname.replace(/^www\./, '')) return null
+  if (/(^|\.)(ya|yandex)\./.test(host)) return { source: 'yandex', medium: 'organic' }
+  if (/google\./.test(host)) return { source: 'google', medium: 'organic' }
+  if (/bing\.com|duckduckgo|mail\.ru|rambler/.test(host)) return { source: host, medium: 'organic' }
+  if (/chatgpt|openai|perplexity|claude\.ai|gemini|copilot|alice|yandex\.ru\/alice/.test(host)) return { source: host, medium: 'ai' }
+  return { source: host, medium: 'referral' }
+}
+
+export function captureAttribution() {
+  if (typeof window === 'undefined') return
+  try {
+    const q = new URLSearchParams(location.search)
+    const tagged = UTM.some((k) => q.get(k)) || CLICK_IDS.some((k) => q.get(k))
+    if (tagged) {
+      const a = { landing: location.pathname }
+      for (const k of [...UTM, ...CLICK_IDS]) if (q.get(k)) a[k] = q.get(k).slice(0, 120)
+      if (!a.utm_source && a.yclid) { a.utm_source = 'yandex'; a.utm_medium = a.utm_medium || 'cpc' } // автометка Директа
+      sessionStorage.setItem(ATTR_KEY, JSON.stringify(a))
+    } else if (!sessionStorage.getItem(ATTR_KEY)) {
+      const o = detectOrganic(document.referrer)
+      if (o) sessionStorage.setItem(ATTR_KEY, JSON.stringify({ landing: location.pathname, utm_source: o.source, utm_medium: o.medium }))
+    }
+  } catch { /* storage недоступен — не критично */ }
+}
+
+export function attribution() {
+  try { return JSON.parse(sessionStorage.getItem(ATTR_KEY) || '{}') } catch { return {} }
+}
+
+export function attributionLine() {
+  const a = attribution()
+  const parts = [a.utm_source && `source=${a.utm_source}`, a.utm_medium && `medium=${a.utm_medium}`, a.utm_campaign && `campaign=${a.utm_campaign}`, a.utm_content && `content=${a.utm_content}`, a.utm_term && `term=${a.utm_term}`, a.yclid && 'yclid', a.landing && `landing=${a.landing}`].filter(Boolean)
+  return parts.join(' · ')
+}
 export function initAnalytics(router) {
+  captureAttribution()
   document.addEventListener(
     'click',
     (e) => {
