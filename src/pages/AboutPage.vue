@@ -1,6 +1,6 @@
 <script setup>
 import { useSeo } from '../composables/useSeo.js'
-import { img } from '../data/site.js'
+import { img, imgSet } from '../data/site.js'
 import { zones, advantages } from '../data/content.js'
 import PageHero from '../components/PageHero.vue'
 import CtaBand from '../components/CtaBand.vue'
@@ -31,11 +31,11 @@ const lockers = [img('locker-1.webp'), img('locker-2.webp')]
     <div class="container">
       <div class="split" :class="{ 'split--reverse': i % 2 }">
         <div v-reveal><span class="eyebrow">{{ z.title }}</span><h2>{{ z.title }}</h2><p style="margin-top:20px" class="muted">{{ z.text }}</p></div>
-        <div v-reveal="100" class="split__media"><img :src="img(z.img)" :alt="z.title" loading="lazy" width="900" height="720" /></div>
+        <div v-reveal="100" class="split__media"><img :src="img(z.img)" :srcset="imgSet(z.img)" sizes="(max-width: 720px) 92vw, 560px" :alt="z.title" loading="lazy" width="900" height="720" /></div>
       </div>
       <div class="grid" style="margin-top:40px">
         <article v-for="it in z.items" :key="it.title" v-reveal class="card">
-          <div class="card__media"><img :src="img(it.img)" :alt="it.title" loading="lazy" width="800" height="600" /></div>
+          <div class="card__media"><img :src="img(it.img)" :srcset="imgSet(it.img)" sizes="(max-width: 720px) 92vw, 560px" :alt="it.title" loading="lazy" width="800" height="600" /></div>
           <div class="card__body"><h3>{{ it.title }}</h3><p>{{ it.text }}</p></div>
         </article>
       </div>

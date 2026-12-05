@@ -1,6 +1,6 @@
 <script setup>
 import { useSeo } from '../composables/useSeo.js'
-import { img } from '../data/site.js'
+import { img, imgSet } from '../data/site.js'
 import { kidsPrograms } from '../data/content.js'
 import PageHero from '../components/PageHero.vue'
 import CtaBand from '../components/CtaBand.vue'
@@ -28,7 +28,7 @@ const teens = kidsPrograms.filter((p) => p.age === '13–17 лет')
         <h2>Пока вы <em>тренируетесь</em></h2>
         <p style="margin-top:20px" class="muted">Посещать игровую комнату могут дети от 3 до 13 лет в часы её работы, не более 3 часов в день.</p>
       </div>
-      <div v-reveal="100" class="split__media"><img :src="img('zone-kids.webp')" alt="Игровая комната для детей" loading="lazy" width="900" height="720" /></div>
+      <div v-reveal="100" class="split__media"><img :src="img('zone-kids.webp')" :srcset="imgSet('zone-kids.webp')" sizes="(max-width: 720px) 92vw, 560px" alt="Игровая комната для детей" loading="lazy" width="900" height="720" /></div>
     </div>
   </section>
 
@@ -37,7 +37,7 @@ const teens = kidsPrograms.filter((p) => p.age === '13–17 лет')
       <div class="section-head"><div><span class="eyebrow">3–13 лет</span><h2>Детские <em>секции</em></h2></div><p>Приучайте ребёнка к спорту с самых малых лет.</p></div>
       <div class="grid">
         <article v-for="(p, i) in kids" :key="p.title" v-reveal="(i % 4) * 70" class="card">
-          <div class="card__media"><img :src="img(p.img)" :alt="`Секция: ${p.title}`" loading="lazy" width="800" height="600" /></div>
+          <div class="card__media"><img :src="img(p.img)" :srcset="imgSet(p.img)" sizes="(max-width: 720px) 92vw, 560px" :alt="`Секция: ${p.title}`" loading="lazy" width="800" height="600" /></div>
           <div class="card__body"><span class="chip">{{ p.age }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></div>
         </article>
       </div>
@@ -49,7 +49,7 @@ const teens = kidsPrograms.filter((p) => p.age === '13–17 лет')
       <div class="section-head"><div><span class="eyebrow">13–17 лет</span><h2>Подросткам</h2></div><p>Специальные классы для юношей и девушек.</p></div>
       <div class="grid">
         <article v-for="p in teens" :key="p.title" v-reveal class="card">
-          <div class="card__media"><img :src="img(p.img)" :alt="`Программа: ${p.title}`" loading="lazy" width="800" height="600" /></div>
+          <div class="card__media"><img :src="img(p.img)" :srcset="imgSet(p.img)" sizes="(max-width: 720px) 92vw, 560px" :alt="`Программа: ${p.title}`" loading="lazy" width="800" height="600" /></div>
           <div class="card__body"><span class="chip">{{ p.age }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></div>
         </article>
       </div>

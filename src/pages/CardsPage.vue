@@ -1,6 +1,6 @@
 <script setup>
 import { useSeo } from '../composables/useSeo.js'
-import { SITE_URL, site, img } from '../data/site.js'
+import { SITE_URL, site, img, imgSet } from '../data/site.js'
 import { cards } from '../data/content.js'
 import PageHero from '../components/PageHero.vue'
 import CtaBand from '../components/CtaBand.vue'
@@ -47,7 +47,7 @@ const fmt = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' ')
           <li>Оплата банковской картой онлайн</li>
           <li>Беспроцентная рассрочка и помесячная оплата — уточняйте у менеджера</li>
         </ul>
-        <div v-reveal class="split__media" style="aspect-ratio:16/10"><img :src="img('card-gold.webp')" alt="Клубная карта «Фитнес Точка»" loading="lazy" width="900" height="560" /></div>
+        <div v-reveal class="split__media" style="aspect-ratio:16/10"><img :src="img('card-gold.webp')" :srcset="imgSet('card-gold.webp')" sizes="(max-width: 720px) 92vw, 560px" alt="Клубная карта «Фитнес Точка»" loading="lazy" width="900" height="560" /></div>
       </div>
       <p class="muted" style="margin-top:32px">Другие тарифы и короткие карты — у менеджера: <a :href="`tel:${site.phones.sales.href}`" class="link-arrow">{{ site.phones.sales.label }}</a></p>
     </div>

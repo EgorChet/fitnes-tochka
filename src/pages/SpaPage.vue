@@ -1,6 +1,6 @@
 <script setup>
 import { useSeo } from '../composables/useSeo.js'
-import { img } from '../data/site.js'
+import { img, imgSet } from '../data/site.js'
 import { spaItems } from '../data/content.js'
 import PageHero from '../components/PageHero.vue'
 import CtaBand from '../components/CtaBand.vue'
@@ -22,7 +22,7 @@ useSeo({
   <section v-for="(s, i) in spaItems" :key="s.title" class="section" :class="{ 'section--alt': i % 2 === 0 }" style="padding-block:clamp(48px,7vw,90px)">
     <div class="container split" :class="{ 'split--reverse': i % 2 }">
       <div v-reveal><span class="eyebrow">0{{ i + 1 }}</span><h2>{{ s.title }}</h2><p style="margin-top:20px" class="muted">{{ s.text }}</p></div>
-      <div v-reveal="100" class="split__media"><img :src="img(s.img)" :alt="s.title" loading="lazy" width="900" height="720" /></div>
+      <div v-reveal="100" class="split__media"><img :src="img(s.img)" :srcset="imgSet(s.img)" sizes="(max-width: 720px) 92vw, 560px" :alt="s.title" loading="lazy" width="900" height="720" /></div>
     </div>
   </section>
 

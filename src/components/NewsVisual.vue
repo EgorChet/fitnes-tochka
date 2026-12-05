@@ -1,11 +1,11 @@
 <script setup>
-import { img } from '../data/site.js'
+import { img, imgSet } from '../data/site.js'
 defineProps({ post: { type: Object, required: true }, big: Boolean })
 </script>
 
 <template>
   <div class="nv" :class="{ 'nv--big': big, 'nv--promo': post.tag === 'Акция' }">
-    <img class="nv__img" :src="img(post.visual.photo)" :style="{ objectPosition: post.visual.pos || 'center' }" :alt="post.title" loading="lazy" width="1280" height="960" />
+    <img class="nv__img" :src="img(post.visual.photo)" :srcset="imgSet(post.visual.photo)" sizes="(max-width: 720px) 92vw, 560px" :style="{ objectPosition: post.visual.pos || 'center' }" :alt="post.title" loading="lazy" width="1280" height="960" />
     <div class="nv__body">
       <span class="nv__tag">{{ post.tag }}</span>
       <b class="nv__big">{{ post.visual.big }}</b>

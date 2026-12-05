@@ -58,4 +58,7 @@ export const nav = [
   { to: '/contacts', label: 'Контакты' },
 ]
 
+import { IMG_M } from './imgm.js'
 export const img = (name) => `${import.meta.env.BASE_URL}img/${name}`
+/** srcset: на телефоне — лёгкая версия 800 px, на широких экранах — оригинал. */
+export const imgSet = (name) => (IMG_M.has(name) ? `${img(name.replace('.webp', '-m.webp'))} 800w, ${img(name)} 1280w` : undefined)
