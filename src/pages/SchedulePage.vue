@@ -42,7 +42,7 @@ const counts = (n) => schedule.filter((s) => s.day === n).length
 </script>
 
 <template>
-  <PageHero image="gym-cardio-2.webp" eyebrow="Расписание" lead="Выберите день недели и подберите удобное время любимых занятий. Расписание может меняться — актуальное время уточняйте на рецепции." :crumbs="[{ name: 'Расписание', path: '/schedule' }]">
+  <PageHero image="gym-cardio-2.webp" lead="Выберите день недели и подберите удобное время любимых занятий. Расписание может меняться — актуальное время уточняйте на рецепции." :crumbs="[{ name: 'Расписание', path: '/schedule' }]">
     <template #title>Расписание <em>занятий</em></template>
   </PageHero>
 

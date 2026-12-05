@@ -15,7 +15,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', mon
 </script>
 
 <template>
-  <PageHero image="gym-treadmills.webp" eyebrow="Новости" lead="Акции, наборы в группы и новости клуба." :crumbs="[{ name: 'Новости и акции', path: '/news' }]">
+  <PageHero image="gym-treadmills.webp" lead="Акции, наборы в группы и новости клуба." :crumbs="[{ name: 'Новости и акции', path: '/news' }]">
     <template #title>Новости <em>и акции</em></template>
   </PageHero>
   <section class="section section--light" style="padding-top:clamp(64px,8vw,110px)">

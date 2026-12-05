@@ -641,3 +641,5 @@ html, body { overflow-x: clip; }
 main { overflow-x: clip; }
 .page-hero + .section--light { margin-top: -3vw; padding-top: calc(3vw + clamp(48px, 7vw, 100px)) !important; }
 .section--light .coach, .section--light .coach h3, .section--light .coach p, .section--light .coach span, .section--light .coach small { color: #fff; }
+
+@media (max-width: 640px) { .page-hero { padding-bottom: 44px; } .crumbs { margin-bottom: 16px; } }

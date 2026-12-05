@@ -15,7 +15,7 @@ useSeo({
 </script>
 
 <template>
-  <PageHero image="zone-group.webp" eyebrow="Программы" lead="Более 30 групповых программ для любого уровня подготовки — от мягкого стретчинга до высокоинтенсивных тренировок." :crumbs="[{ name: 'Программы', path: '/programs' }]">
+  <PageHero image="zone-group.webp" lead="Более 30 групповых программ для любого уровня подготовки — от мягкого стретчинга до высокоинтенсивных тренировок." :crumbs="[{ name: 'Программы', path: '/programs' }]">
     <template #title>Групповые <em>программы</em></template>
   </PageHero>
   <section class="section section--light" style="padding-top:clamp(64px,8vw,110px)">
