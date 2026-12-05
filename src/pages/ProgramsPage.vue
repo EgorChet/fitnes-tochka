@@ -18,7 +18,7 @@ useSeo({
   <PageHero image="zone-group.webp" eyebrow="Программы" lead="Более 30 групповых программ для любого уровня подготовки — от мягкого стретчинга до высокоинтенсивных тренировок." :crumbs="[{ name: 'Программы', path: '/programs' }]">
     <template #title>Групповые <em>программы</em></template>
   </PageHero>
-  <section class="section" style="padding-top:0">
+  <section class="section section--light" style="padding-top:clamp(64px,8vw,110px)">
     <div class="container">
       <div class="grid">
         <article v-for="(p, i) in programs" :key="p.title" v-reveal="(i % 4) * 70" class="card">

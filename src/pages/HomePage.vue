@@ -57,7 +57,6 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
     </router-link>
   </section>
 
-  <VideoShowcase />
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track">
@@ -72,7 +71,7 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--light">
     <div class="container">
       <div class="section-head">
         <div><span class="eyebrow">Программы</span><h2>Больше, <em>чем фитнес</em></h2></div>
@@ -87,7 +86,9 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
     </div>
   </section>
 
-  <section class="section section--alt">
+  <VideoShowcase />
+
+  <section class="section section--light">
     <div class="container split">
       <div v-reveal>
         <span class="eyebrow">О нас</span>
@@ -109,7 +110,7 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section section--red">
     <div class="container split split--reverse">
       <div v-reveal class="split__media" style="aspect-ratio:auto"><img :src="img('tradein.webp')" alt="Трейд-ин клубной карты" loading="lazy" width="900" height="500" /></div>
       <div v-reveal="120">
@@ -121,7 +122,7 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--light">
     <div class="container">
       <div class="section-head">
         <div><span class="eyebrow">Спецпредложения</span><h2>Новости <em>и акции</em></h2></div>

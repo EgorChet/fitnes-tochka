@@ -18,7 +18,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', mon
   <PageHero image="gym-treadmills.webp" eyebrow="Новости" lead="Акции, наборы в группы и новости клуба." :crumbs="[{ name: 'Новости и акции', path: '/news' }]">
     <template #title>Новости <em>и акции</em></template>
   </PageHero>
-  <section class="section" style="padding-top:0">
+  <section class="section section--light" style="padding-top:clamp(64px,8vw,110px)">
     <div class="container grid">
       <router-link v-for="(n, i) in news" :key="n.slug" v-reveal="(i % 3) * 70" class="card" :to="`/news/${n.slug}`">
         <div class="card__media"><NewsVisual :post="n" /></div>

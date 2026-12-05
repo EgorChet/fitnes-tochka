@@ -22,7 +22,7 @@ const groups = [
   <PageHero image="gym-rack.webp" eyebrow="Команда" lead="Опытные тренеры с профильным образованием и спортивными достижениями. Подберут программу под вашу цель и уровень подготовки." :crumbs="[{ name: 'Тренеры', path: '/coaches' }]">
     <template #title>Наши <em>тренеры</em></template>
   </PageHero>
-  <section class="section" style="padding-top:0">
+  <section class="section section--light" style="padding-top:clamp(64px,8vw,110px)">
     <div class="container">
       <template v-for="g in groups" :key="g.id">
         <h2 class="group-title">{{ g.title }} <small>{{ coaches.filter((c) => c.group === g.id).length }} специалистов</small></h2>
