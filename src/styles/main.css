@@ -645,3 +645,6 @@ main { overflow-x: clip; }
 .section--light .coach, .section--light .coach h3, .section--light .coach p, .section--light .coach span, .section--light .coach small { color: #fff; }
 
 @media (max-width: 640px) { .page-hero { padding-bottom: 44px; } .crumbs { margin-bottom: 16px; } }
+
+/* touch targets: comfortable footer links on phones */
+@media (max-width: 899px) { .site-footer a, footer a { display: inline-block; padding-top: 7px; padding-bottom: 7px; } }
