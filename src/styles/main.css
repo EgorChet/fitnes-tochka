@@ -173,7 +173,7 @@ em { font-style: normal; color: var(--accent); }
 @media (min-width: 900px) { .gallery { grid-template-columns: repeat(4, 1fr); } .gallery img:nth-child(1), .gallery img:nth-child(6) { grid-column: span 2; aspect-ratio: auto; } }
 
 /* ---------- Баннер-призыв ---------- */
-.cta-band { border-radius: calc(var(--radius) + 6px); padding: clamp(32px, 6vw, 72px); background: radial-gradient(700px 360px at 100% 0, rgba(255, 255, 255, 0.18), transparent 60%), linear-gradient(135deg, #fd002e, #b30020); display: grid; gap: 32px; position: relative; overflow: hidden; }
+.cta-band { border-radius: calc(var(--radius) + 6px); padding: clamp(32px, 6vw, 72px); background: radial-gradient(700px 360px at 100% 0, rgba(255, 255, 255, 0.18), transparent 60%), linear-gradient(135deg, var(--c-brand-strong), #b30020); display: grid; gap: 32px; position: relative; overflow: hidden; }
 .cta-band h2 { max-width: 14ch; margin-bottom: 18px; }
 .cta-band .eyebrow::before { background: #fff; }
 .cta-band p { max-width: 460px; color: rgba(255, 255, 255, 0.86); }
@@ -611,7 +611,7 @@ h2 em, h1 em { font-style: normal; color: var(--accent); }
 .hero__lead { max-width: 560px; border-left: 3px solid var(--accent); padding-left: 18px; }
 
 /* бегущая красная лента, чуть наклонена и перекрывает низ первого экрана */
-.marquee { position: relative; z-index: 6; margin: -34px -2vw 0; padding: 0; background: var(--accent); transform: rotate(-1.6deg); border: 0; -webkit-mask-image: none; mask-image: none; box-shadow: 0 20px 50px -18px rgba(253, 0, 46, 0.8); overflow: hidden; }
+.marquee { position: relative; z-index: 6; margin: -34px -2vw 0; padding: 0; background: var(--c-brand-strong); transform: rotate(-1.6deg); border: 0; -webkit-mask-image: none; mask-image: none; box-shadow: 0 20px 50px -18px rgba(253, 0, 46, 0.8); overflow: hidden; }
 .marquee__track { gap: 0; animation-duration: 40s; }
 .marquee span, .marquee span:nth-child(n) { background: transparent; border: 0; border-radius: 0; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.1rem, 2.4vw, 1.7rem); letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 0 16px 28px; display: inline-flex; align-items: center; white-space: nowrap; }
 .marquee span::after { content: '✦'; color: rgba(10, 10, 12, 0.85); margin-left: 28px; font-size: 0.8em; }

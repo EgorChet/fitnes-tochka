@@ -36,7 +36,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <span ref="el" class="count" :aria-label="`${fmt(to)}${suffix}`"><span aria-hidden="true">{{ shown }}</span><em v-if="suffix" aria-hidden="true">{{ suffix }}</em></span>
+  <span ref="el" class="count" role="img" :aria-label="`${fmt(to)}${suffix}`"><span aria-hidden="true">{{ shown }}</span><em v-if="suffix" aria-hidden="true">{{ suffix }}</em></span>
 </template>
 
 <style>
