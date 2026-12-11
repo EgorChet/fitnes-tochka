@@ -45,7 +45,7 @@ const play = () => {
 .vshow__facts { list-style: none; padding: 0; margin: 28px 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 22px clamp(18px, 4vw, 40px); }
 .vshow__facts li { border-left: 2px solid var(--accent); padding-left: 14px; }
 .vshow__facts b { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 5vw, 2.2rem); line-height: 1; white-space: nowrap; }
-.vshow__facts span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.vshow__facts span { display: block; margin-top: 6px; color: var(--muted); font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: 0.1em; }
 .vshow__stage { position: relative; display: grid; place-items: center; padding: 8px 0; }
 .vshow__phone { position: relative; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 34px; overflow: hidden; background: #000; border: 6px solid #17171b; outline: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 40px 90px -20px rgba(253, 0, 46, 0.55), 0 0 0 1px rgba(253, 0, 46, 0.25); }
 .vshow__phone video { width: 100%; height: 100%; object-fit: cover; display: block; }

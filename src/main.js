@@ -1,7 +1,9 @@
 import { ViteSSG } from 'vite-ssg'
 import { initAnalytics } from './lib/analytics.js'
 import App from './App.vue'
+import './styles/tokens.css'
 import './styles/main.css'
+import './styles/ds.css'
 
 const routes = [
   { path: '/', component: () => import('./pages/HomePage.vue') },
@@ -66,7 +68,10 @@ export const createApp = ViteSSG(
       const el = document.getElementById('loader')
       if (el) {
         const t0 = performance.now()
-        const MIN = 1500
+        // заставка: полная версия только при первом заходе за сессию, дальше не задерживает контент
+        let seen = false
+        try { seen = sessionStorage.getItem('splash-seen') === '1'; sessionStorage.setItem('splash-seen', '1') } catch {}
+        const MIN = seen ? 0 : 1000
         const finish = () => {
           if (el.classList.contains('done')) return
           el.classList.add('done')
