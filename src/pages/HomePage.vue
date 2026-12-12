@@ -29,18 +29,12 @@ const heroPoster = img('gym-hero-lite-m.webp')
 onMounted(() => {
   const mobile = window.matchMedia('(max-width: 899px)').matches
   const src = `${base}video/${mobile ? 'hero-mobile' : 'hero'}.mp4`
-  // Видео не отнимает канал у текста и картинок: на телефоне стартует после первого касания/прокрутки (или через 8 с),
-  // на компьютере — после загрузки страницы. Экономия трафика и быстрый первый экран.
+  // Видео не отнимает канал у текста и картинок: стартует через 0,6 с (телефон) или 0,3 с (компьютер) после загрузки страницы. Экономия трафика и быстрый первый экран.
   const saveData = navigator.connection && navigator.connection.saveData
   if (saveData) return
   let started = false
   const start = () => { if (!started) { started = true; heroSrc.value = src } }
-  const arm = () => {
-    if (!mobile) return setTimeout(start, 300)
-    const evs = ['touchstart', 'scroll', 'pointerdown']
-    evs.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }))
-    setTimeout(start, 8000)
-  }
+  const arm = () => setTimeout(start, mobile ? 600 : 300)
   if (document.readyState === 'complete') arm()
   else window.addEventListener('load', arm, { once: true })
 })
