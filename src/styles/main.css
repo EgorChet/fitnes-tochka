@@ -89,7 +89,7 @@ em { font-style: normal; color: var(--accent); }
 .is-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .is-open .burger span:nth-child(2) { opacity: 0; }
 .is-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-.mobile-menu { position: fixed; inset: var(--header-h) 0 0 0; z-index: 49; background: rgba(10, 10, 12, 0.97); padding: 24px 20px 120px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; transform: translateY(-12px); opacity: 0; visibility: hidden; transition: all 0.35s var(--ease); }
+.mobile-menu { position: fixed; inset: var(--header-h) 0 0 0; z-index: 49; background: rgba(10, 10, 12, 0.97); padding: 24px 20px 120px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; transform: translateY(-12px); opacity: 0; visibility: hidden; transition: all 0.35s var(--ease); }
 .mobile-menu.is-open { transform: none; opacity: 1; visibility: visible; }
 .mobile-menu a { font-family: var(--font-display); text-transform: uppercase; font-weight: 800; font-size: 2.3rem; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .mobile-menu .btn { margin-top: 20px; font-family: var(--font-body); font-size: 1rem; text-transform: none; border: 0; }
