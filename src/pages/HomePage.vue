@@ -31,7 +31,7 @@ onMounted(() => {
   const src = `${base}video/${mobile ? 'hero-mobile' : 'hero'}.mp4`
   // Видео не отнимает канал у текста и картинок: стартует через 0,6 с (телефон) или 0,3 с (компьютер) после загрузки страницы. Экономия трафика и быстрый первый экран.
   const net = navigator.connection
-  if (net && (net.saveData || /2g|3g/.test(net.effectiveType || ''))) return
+  if (net && (net.saveData || /2g/.test(net.effectiveType || ''))) return
   // Просили меньше движения — остаётся постер
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   let started = false
@@ -123,7 +123,7 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
         <span class="eyebrow">Трейд-ин</span>
         <h2>Обменяем карту <em>другого клуба</em></h2>
         <p style="margin-top:20px">{{ tradeIn.text }}</p>
-        <router-link class="btn" to="/contacts#trial">Обменять карту</router-link>
+        <router-link class="btn" to="/contacts?topic=trade-in#trial">Обменять карту</router-link>
       </div>
     </div>
   </section>

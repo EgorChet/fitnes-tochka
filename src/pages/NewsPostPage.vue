@@ -46,13 +46,13 @@ if (post.value) {
           <div v-if="post.offers" class="offers" :class="`offers--${post.offers.length}`">
             <div v-for="(o, i) in post.offers" :key="i" class="offer"><b>{{ o.big }}</b><span>{{ o.text }}</span></div>
           </div>
-          <router-link v-if="post.tag === 'Акция'" class="btn offer-cta" to="/contacts#trial">Получить предложение</router-link>
+          <router-link v-if="post.tag === 'Акция'" class="btn offer-cta" to="#offer">Получить предложение</router-link>
           <template v-for="(b, i) in post.blocks" :key="i">
             <h2 v-if="b.h">{{ b.h }}</h2>
             <p v-if="b.p">{{ b.p }}</p>
             <ul v-if="b.list"><li v-for="li in b.list" :key="li">{{ li }}</li></ul>
           </template>
-          <div class="lead" style="margin-top:48px"><LeadForm :source="`Новость: ${post.title}`" :note="`Новость: ${post.title}`" title="Узнать условия" text="Оставьте номер — расскажем подробности и подберём вариант." /></div>
+          <div id="offer" tabindex="-1" class="lead" style="margin-top:48px"><LeadForm :source="`Новость: ${post.title}`" :note="`Новость: ${post.title}`" title="Узнать условия" text="Оставьте номер — расскажем подробности и подберём вариант." /></div>
         </div>
       </div>
     </section>

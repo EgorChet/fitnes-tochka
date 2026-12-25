@@ -79,7 +79,8 @@ const state = (s) => {
 }
 const dayOver = (g) => now.value?.day === g.n && g.list.length && g.list.every((s) => state(s) === 'past')
 // Сегодня днём первый экран телефона занимали прошедшие занятия: сворачиваем их, ближайшее видно сразу
-const showPast = ref(false)
+// Живёт в адресе: после «Назад» со страницы тренера список той же длины, и прокрутка попадает на место
+const showPast = param('past', (v) => v === '1')
 const pastToday = (g) => (day.value === 'all' || showPast.value || dayOver(g) ? 0 : g.list.filter((s) => state(s) === 'past').length)
 const shown = (g) => (pastToday(g) ? g.list.filter((s) => state(s) !== 'past') : g.list)
 const isToday = (n) => now.value?.day === n
@@ -94,10 +95,10 @@ const dayName = (n) => days.find((d) => d.n === n).full.toLowerCase()
   <section class="section" style="padding-top:0">
     <div class="container">
       <div class="daybar" role="group" aria-label="День недели">
-        <button v-for="d in days" :key="d.n" type="button" class="day" :class="{ 'is-empty': !count(d.n) }" :aria-pressed="day === d.n" :aria-label="`${d.full}${isToday(d.n) ? ', сегодня' : ''}, ${plural(count(d.n), words)}`" @click="set({ day: String(d.n) })">
+        <button v-for="d in days" :key="d.n" type="button" class="day" :class="{ 'is-empty': !count(d.n) }" :aria-pressed="day === d.n" :aria-label="`${d.full}${isToday(d.n) ? ', сегодня' : ''}, ${plural(count(d.n), words)}`" @click="set({ day: String(d.n), past: '' })">
           <b>{{ d.short }}</b><small>{{ isToday(d.n) ? 'сегодня' : count(d.n) }}</small>
         </button>
-        <button type="button" class="day" :aria-pressed="day === 'all'" :aria-label="`Вся неделя, ${plural(matched.length, words)}`" @click="set({ day: 'all' })"><b>Все</b><small>неделя</small></button>
+        <button type="button" class="day" :aria-pressed="day === 'all'" :aria-label="`Вся неделя, ${plural(matched.length, words)}`" @click="set({ day: 'all', past: '' })"><b>Все</b><small>неделя</small></button>
       </div>
 
       <div class="sfilters" role="group" aria-label="Фильтры расписания">
@@ -122,7 +123,7 @@ const dayName = (n) => days.find((d) => d.n === n).full.toLowerCase()
       <template v-for="g in groups" :key="g.n">
         <h2 v-if="g.list.length" class="sday">{{ g.full }} <span v-if="isToday(g.n)" class="chip">Сегодня</span></h2>
         <p v-if="dayOver(g) && day !== 'all' && next && next.day !== g.n" class="sday__over">На сегодня занятия закончились. <button type="button" class="more" @click="set({ day: String(next.day) })">Ближайшее — {{ dayName(next.day) }}, {{ next.start }}</button></p>
-        <button v-if="pastToday(g)" type="button" class="more sday__past" @click="showPast = true">Показать прошедшие ({{ pastToday(g) }})</button>
+        <button v-if="pastToday(g)" type="button" class="more sday__past" @click="set({ past: '1' })">Показать прошедшие ({{ pastToday(g) }})</button>
         <div v-if="g.list.length" class="slots">
           <article v-for="s in shown(g)" :key="s.id" class="slot" :class="state(s) && `slot--${state(s)}`">
             <div class="slot__time">{{ s.start }}<small>до {{ s.end }}</small></div>
@@ -144,7 +145,7 @@ const dayName = (n) => days.find((d) => d.n === n).full.toLowerCase()
       </template>
       <div v-if="!groups.some((g) => g.list.length)" class="empty">
         <p>{{ day === 'all' ? 'По выбранным фильтрам занятий нет.' : 'В этот день по выбранным фильтрам занятий нет.' }}</p>
-        <button v-if="day !== 'all' && matched.length" type="button" class="btn btn--sm" @click="set({ day: 'all' })">Показать на неделе ({{ matched.length }})</button>
+        <button v-if="day !== 'all' && matched.length" type="button" class="btn btn--sm" @click="set({ day: 'all', past: '' })">Показать на неделе ({{ matched.length }})</button>
         <button v-else type="button" class="btn btn--sm" @click="reset">Сбросить фильтры</button>
       </div>
       <p class="muted" style="margin-top:28px;font-size:0.9rem">Расписание по состоянию на начало декабря 2026. Актуальное время и запись — по телефону отдела продаж.</p>

@@ -22,7 +22,8 @@
 *,
 *::before,
 *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-block: calc(var(--header-h) + 8px) 24px; } /* поле в фокусе не прячется под шапкой */
+@media (max-width: 899px) { html { scroll-padding-bottom: 100px; } } /* и под нижней плашкой */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
 body {
   margin: 0;
@@ -632,6 +633,11 @@ h2 em, h1 em { font-style: normal; color: var(--accent); }
 .hero h1 { font-size: clamp(2.6rem, 8.4vw, 7.4rem); line-height: 1.08; max-width: 12ch; letter-spacing: 0; }
 /* на невысоком ноутбуке кнопки первого экрана оказывались под сгибом: заголовок учитывает и высоту окна */
 @media (min-width: 900px) { .hero h1 { font-size: clamp(3.4rem, min(8.4vw, 11.4svh), 7.4rem); } }
+@media (min-width: 900px) and (max-height: 820px) {
+  .hero { padding-top: calc(var(--header-h) + 20px); padding-bottom: 64px; }
+  .hero h1 { font-size: clamp(3rem, min(8.4vw, 9svh), 7.4rem); }
+  .hero .hero__lead { margin: 16px 0 24px; }
+}
 .hero h1 em { display: block; color: var(--accent); -webkit-text-stroke: 0; text-shadow: 0 0 60px rgba(253, 0, 46, 0.45); }
 .hero::before { background: linear-gradient(90deg, rgba(10, 10, 12, 0.88) 0%, rgba(10, 10, 12, 0.5) 55%, rgba(10, 10, 12, 0.2) 100%), linear-gradient(0deg, rgba(10, 10, 12, 0.9) 0%, transparent 35%), radial-gradient(900px 500px at 8% 85%, rgba(253, 0, 46, 0.35), transparent 62%); }
 .hero__lead { max-width: 560px; border-left: 3px solid var(--accent); padding-left: 18px; }
@@ -698,7 +704,7 @@ main { overflow-x: clip; }
 /* ---------- Доступность и состояния форм ---------- */
 .skip { position: fixed; z-index: var(--z-modal); top: 10px; left: 10px; padding: 12px 20px; border-radius: 10px; background: #fff; color: #0e0e13; font-weight: 600; transform: translateY(-200%); }
 .skip:focus { transform: none; }
-main:focus { outline: none; }
+main:focus, .lead:focus { outline: none; }
 .field-err { display: block; margin-top: 2px; color: var(--c-danger); font-size: var(--fs-sm); font-style: normal; line-height: 1.4; }
 .input[aria-invalid='true'] { border-color: var(--c-danger); }
 .consent input[aria-invalid='true'] { outline: 2px solid var(--c-danger); outline-offset: 2px; }
@@ -738,3 +744,7 @@ main:focus { outline: none; }
 }
 @media (max-width: 400px) { .grid--tight .card__body { padding: 14px 11px; } .grid--tight .card h3 { font-size: 0.82rem; } }
 .page-hero h1.is-long { font-size: clamp(1.7rem, 7.6vw, 4rem); }
+
+/* скошенный угол .btn сделан через clip-path, он срезал и рамку фокуса: рисуем её внутри кнопки */
+.btn:not(.btn--ghost):focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+.form-hint { margin: 0; font-size: var(--fs-2xs); line-height: 1.5; color: var(--muted); }

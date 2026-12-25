@@ -101,6 +101,7 @@ function done() {
       <span>Нажимая кнопку, вы даёте <router-link to="/consent" target="_blank">согласие на обработку персональных данных</router-link> и соглашаетесь с <router-link to="/privacy" target="_blank">политикой конфиденциальности</router-link>.<em v-if="err.agree" class="field-err">{{ err.agree }}</em></span>
     </label>
     <button class="btn" type="submit" :disabled="state === 'sending'">{{ button }}</button>
+    <p v-if="!site.formEndpoint" class="form-hint">Откроется WhatsApp с готовым сообщением, останется его отправить.</p>
     <p v-if="state === 'error'" class="form-note form-note--err" role="alert">
       Не получилось отправить. Попробуйте ещё раз или позвоните нам: <a :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a>.
     </p>
