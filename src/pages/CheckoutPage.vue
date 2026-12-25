@@ -5,10 +5,13 @@ import { useRoute, useRouter } from 'vue-router'
 import { useSeo } from '../composables/useSeo.js'
 import { site } from '../data/site.js'
 import { cards } from '../data/content.js'
+import { rub } from '../lib/format.js'
+import { validPhone, validEmail, prettyPhone, focusInvalid } from '../lib/lead.js'
 import PageHero from '../components/PageHero.vue'
 import LeadForm from '../components/LeadForm.vue'
 
-useSeo({ title: 'Оформление карты', description: 'Оформление клубной карты «Фитнес Точки» с оплатой банковской картой.', path: '/checkout', noindex: true })
+const online = !!site.payments.cloudPaymentsId
+useSeo({ title: 'Оформление карты', description: online ? 'Оформление клубной карты «Фитнес Точки» с оплатой банковской картой.' : 'Оформление клубной карты «Фитнес Точки»: оставьте заявку, и менеджер клуба свяжется с вами.', path: '/checkout', noindex: true })
 
 const route = useRoute()
 const router = useRouter()
@@ -19,14 +22,20 @@ const email = ref('')
 const agree = ref(false)
 const error = ref('')
 const busy = ref(false)
-const online = !!site.payments.cloudPaymentsId
+const form = ref(null)
+const tried = ref(false)
+const err = computed(() => !tried.value ? {} : {
+  name: name.value.trim() ? '' : 'Укажите ФИО',
+  phone: validPhone(phone.value) ? '' : 'Укажите телефон — не меньше 10 цифр',
+  email: validEmail(email.value) ? '' : 'Проверьте email — на него придёт чек',
+  agree: agree.value ? '' : 'Нужно согласие на обработку данных',
+})
 
 onMounted(() => {
   const q = route.query.card
   if (cards.some((c) => c.id === q)) cardId.value = q
 })
 const card = computed(() => cards.find((c) => c.id === cardId.value))
-const fmt = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' ')
 
 function loadWidget() {
   return new Promise((resolve, reject) => {
@@ -40,12 +49,10 @@ function loadWidget() {
 }
 
 async function pay() {
-  goal('checkout_start')
   error.value = ''
-  if (!name.value.trim() || phone.value.replace(/\D/g, '').length < 10 || !/^\S+@\S+\.\S+$/.test(email.value) || !agree.value) {
-    error.value = 'Заполните ФИО, телефон, email и подтвердите согласие.'
-    return
-  }
+  tried.value = true
+  if (Object.values(err.value).some(Boolean)) return focusInvalid(form.value)
+  goal('checkout_start')
   busy.value = true
   try {
     await loadWidget()
@@ -101,30 +108,30 @@ async function pay() {
           <label v-for="c in cards" :key="c.id" class="choice">
             <input v-model="cardId" type="radio" name="card" :value="c.id" />
             <span><b style="margin:0">{{ c.title }}</b><br /><small class="muted">{{ c.badge }}</small></span>
-            <b>{{ fmt(c.price) }} ₽</b>
+            <b>{{ rub(c.price) }}</b>
           </label>
         </fieldset>
 
-        <form v-if="online" class="form" novalidate @submit.prevent="pay">
-          <div class="field"><label for="co-name">ФИО</label><input id="co-name" v-model="name" class="input" autocomplete="name" required /></div>
-          <div class="field"><label for="co-phone">Телефон</label><input id="co-phone" v-model="phone" class="input" type="tel" autocomplete="tel" required /></div>
-          <div class="field"><label for="co-email">Email (на него придёт чек)</label><input id="co-email" v-model="email" class="input" type="email" autocomplete="email" required /></div>
-          <label class="consent"><input v-model="agree" type="checkbox" /><span>Я согласен(на) на <router-link to="/consent">обработку персональных данных</router-link> и принимаю <router-link to="/privacy">политику конфиденциальности</router-link>.</span></label>
-          <button class="btn" type="submit" :disabled="busy">Оплатить {{ fmt(card.price) }} ₽</button>
-          <p v-if="error" class="form-note form-note--err">{{ error }}</p>
+        <form v-if="online" ref="form" class="form" novalidate @submit.prevent="pay">
+          <div class="field"><label for="co-name">ФИО</label><input id="co-name" v-model="name" class="input" autocomplete="name" required :aria-invalid="!!err.name" :aria-describedby="err.name ? 'ce-name' : undefined" /><em v-if="err.name" id="ce-name" class="field-err">{{ err.name }}</em></div>
+          <div class="field"><label for="co-phone">Телефон</label><input id="co-phone" v-model="phone" class="input" type="tel" autocomplete="tel" required :aria-invalid="!!err.phone" :aria-describedby="err.phone ? 'ce-phone' : undefined" @blur="phone = prettyPhone(phone)" /><em v-if="err.phone" id="ce-phone" class="field-err">{{ err.phone }}</em></div>
+          <div class="field"><label for="co-email">Email (на него придёт чек)</label><input id="co-email" v-model="email" class="input" type="email" autocomplete="email" required :aria-invalid="!!err.email" :aria-describedby="err.email ? 'ce-email' : undefined" /><em v-if="err.email" id="ce-email" class="field-err">{{ err.email }}</em></div>
+          <label class="consent"><input v-model="agree" type="checkbox" :aria-invalid="!!err.agree" /><span>Я согласен(на) на <router-link to="/consent">обработку персональных данных</router-link> и принимаю <router-link to="/privacy">политику конфиденциальности</router-link>.<em v-if="err.agree" class="field-err">{{ err.agree }}</em></span></label>
+          <button class="btn" type="submit" :disabled="busy">Оплатить {{ rub(card.price) }}</button>
+          <p v-if="error" class="form-note form-note--err" role="alert">{{ error }}</p>
           <p class="muted" style="font-size:0.85rem">Оплата банковской картой через платёжный сервис CloudPayments. Данные карты вводятся на защищённой странице сервиса и нам не передаются.</p>
         </form>
 
         <div v-else class="lead">
-          <LeadForm source="Оформление карты" :note="`Хочу оформить карту «${card.title}» (${fmt(card.price)} ₽)`" title="Оформим карту по заявке" text="Онлайн-оплата скоро заработает. А пока оставьте номер — менеджер свяжется с вами, оформит карту и пришлёт ссылку на оплату." button="Оставить заявку" />
+          <LeadForm source="Оформление карты" :note="`Хочу оформить карту «${card.title}» (${rub(card.price)})`" title="Оформим карту по заявке" text="Оставьте номер — менеджер свяжется с вами, ответит на вопросы и оформит карту." button="Оставить заявку" />
         </div>
       </div>
 
       <aside class="summary">
         <h3>Ваш заказ</h3>
-        <div class="row"><span>Клубная карта «{{ card.title }}»</span><b>{{ fmt(card.price) }} ₽</b></div>
+        <div class="row"><span>Клубная карта «{{ card.title }}»</span><b>{{ rub(card.price) }}</b></div>
         <div class="row"><span>Срок</span><span>12 месяцев</span></div>
-        <div class="row" style="border:0"><span>Итого</span><span class="total">{{ fmt(card.price) }} ₽</span></div>
+        <div class="row" style="border:0"><span>Итого</span><span class="total">{{ rub(card.price) }}</span></div>
         <p class="muted" style="font-size:0.88rem;margin:0">Вопросы по оплате: <a :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a></p>
       </aside>
     </div>

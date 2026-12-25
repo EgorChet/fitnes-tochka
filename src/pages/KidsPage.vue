@@ -3,6 +3,7 @@ import { useSeo } from '../composables/useSeo.js'
 import { img, imgSet } from '../data/site.js'
 import { kidsPrograms } from '../data/content.js'
 import PageHero from '../components/PageHero.vue'
+import ClampText from '../components/ClampText.vue'
 import CtaBand from '../components/CtaBand.vue'
 import LeadForm from '../components/LeadForm.vue'
 
@@ -38,7 +39,7 @@ const teens = kidsPrograms.filter((p) => p.age === '13–17 лет')
       <div class="grid">
         <article v-for="(p, i) in kids" :key="p.title" v-reveal="(i % 4) * 70" class="card">
           <div class="card__media"><img :src="img(p.img)" :srcset="imgSet(p.img)" sizes="(max-width: 720px) 92vw, 560px" :alt="`Секция: ${p.title}`" loading="lazy" width="800" height="600" /></div>
-          <div class="card__body"><span class="chip">{{ p.age }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></div>
+          <div class="card__body"><span class="chip">{{ p.age }}</span><h3>{{ p.title }}</h3><ClampText :text="p.text" :label="p.title" /></div>
         </article>
       </div>
     </div>
@@ -50,7 +51,7 @@ const teens = kidsPrograms.filter((p) => p.age === '13–17 лет')
       <div class="grid">
         <article v-for="p in teens" :key="p.title" v-reveal class="card">
           <div class="card__media"><img :src="img(p.img)" :srcset="imgSet(p.img)" sizes="(max-width: 720px) 92vw, 560px" :alt="`Программа: ${p.title}`" loading="lazy" width="800" height="600" /></div>
-          <div class="card__body"><span class="chip">{{ p.age }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></div>
+          <div class="card__body"><span class="chip">{{ p.age }}</span><h3>{{ p.title }}</h3><ClampText :text="p.text" :label="p.title" /></div>
         </article>
       </div>
     </div>

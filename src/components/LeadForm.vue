@@ -1,8 +1,9 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, useId } from 'vue'
 import { useRouter } from 'vue-router'
 import { site } from '../data/site.js'
 import { goal, attribution, attributionLine } from '../lib/analytics.js'
+import { lastLead, validPhone, prettyPhone, focusInvalid } from '../lib/lead.js'
 
 const router = useRouter()
 
@@ -20,19 +21,26 @@ const phone = ref('')
 const message = ref('')
 const agree = ref(false)
 const state = ref('idle') // idle | sending | ok | error
+const form = ref(null)
+const uid = useId()
+const tried = ref(false)
+const err = computed(() => !tried.value ? {} : {
+  name: name.value.trim() ? '' : 'Напишите, как к вам обращаться',
+  phone: validPhone(phone.value) ? '' : 'Укажите телефон — не меньше 10 цифр',
+  agree: agree.value ? '' : 'Нужно согласие на обработку данных',
+})
 
-const waText = () =>
-  encodeURIComponent(
-    `Здравствуйте! Заявка с сайта (${props.source}).\nИмя: ${name.value}\nТелефон: ${phone.value}` +
-      (props.note ? `\n${props.note}` : '') +
-      (message.value ? `\nСообщение: ${message.value}` : '') +
-      (attributionLine() ? `\n(${attributionLine()})` : ''),
-  )
+const leadText = () =>
+  `Здравствуйте! Заявка с сайта (${props.source}).\nИмя: ${name.value}\nТелефон: ${phone.value}` +
+  (props.note && props.note !== props.source ? `\n${props.note}` : '') +
+  (message.value ? `\nСообщение: ${message.value}` : '') +
+  (attributionLine() ? `\n(${attributionLine()})` : '')
 
 async function submit() {
-  if (!agree.value || !name.value.trim() || phone.value.replace(/\D/g, '').length < 10) {
-    state.value = 'error'
-    return
+  tried.value = true
+  if (err.value.name || err.value.phone || err.value.agree) {
+    state.value = 'idle'
+    return focusInvalid(form.value)
   }
   state.value = 'sending'
   if (site.formEndpoint) {
@@ -52,7 +60,10 @@ async function submit() {
     return
   }
   // Без сервера заявка уходит в WhatsApp клуба с уже заполненным текстом
-  window.open(`https://wa.me/${site.whatsappPhone}?text=${waText()}`, '_blank', 'noopener')
+  const text = leadText()
+  const href = `https://wa.me/${site.whatsappPhone}?text=${encodeURIComponent(text)}`
+  lastLead.value = { text, href }
+  window.open(href, '_blank', 'noopener')
   state.value = 'ok'
   done()
 }
@@ -65,31 +76,31 @@ function done() {
 </script>
 
 <template>
-  <form class="form" novalidate @submit.prevent="submit">
+  <form ref="form" class="form" novalidate @submit.prevent="submit">
     <h2 v-if="title">{{ title }}</h2>
     <p v-if="text" class="muted">{{ text }}</p>
+    <p v-if="note" class="form-ctx">{{ note }}</p>
     <div class="field">
-      <label :for="`n-${source}`">Имя</label>
-      <input :id="`n-${source}`" v-model="name" class="input" type="text" autocomplete="name" placeholder="Как к вам обращаться" required />
+      <label :for="`n-${uid}`">Имя</label>
+      <input :id="`n-${uid}`" v-model="name" class="input" type="text" autocomplete="name" placeholder="Как к вам обращаться" required :aria-invalid="!!err.name" :aria-describedby="err.name ? `ne-${uid}` : undefined" />
+      <em v-if="err.name" :id="`ne-${uid}`" class="field-err">{{ err.name }}</em>
     </div>
     <div class="field">
-      <label :for="`p-${source}`">Телефон</label>
-      <input :id="`p-${source}`" v-model="phone" class="input" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 ___ ___ __ __" required />
+      <label :for="`p-${uid}`">Телефон</label>
+      <input :id="`p-${uid}`" v-model="phone" class="input" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required :aria-invalid="!!err.phone" :aria-describedby="err.phone ? `pe-${uid}` : undefined" @blur="phone = prettyPhone(phone)" />
+      <em v-if="err.phone" :id="`pe-${uid}`" class="field-err">{{ err.phone }}</em>
     </div>
     <div v-if="withMessage" class="field">
-      <label :for="`m-${source}`">Сообщение</label>
-      <textarea :id="`m-${source}`" v-model="message" class="input" placeholder="Чем можем помочь?" />
+      <label :for="`m-${uid}`">Сообщение</label>
+      <textarea :id="`m-${uid}`" v-model="message" class="input" placeholder="Чем можем помочь?" />
     </div>
     <label class="consent">
-      <input v-model="agree" type="checkbox" required />
-      <span>Нажимая кнопку, вы даёте <router-link to="/consent">согласие на обработку персональных данных</router-link> и соглашаетесь с <router-link to="/privacy">политикой конфиденциальности</router-link>.</span>
+      <input v-model="agree" type="checkbox" required :aria-invalid="!!err.agree" />
+      <span>Нажимая кнопку, вы даёте <router-link to="/consent">согласие на обработку персональных данных</router-link> и соглашаетесь с <router-link to="/privacy">политикой конфиденциальности</router-link>.<em v-if="err.agree" class="field-err">{{ err.agree }}</em></span>
     </label>
     <button class="btn" type="submit" :disabled="state === 'sending'">{{ button }}</button>
-    <p v-if="state === 'ok'" class="form-note form-note--ok">
-      {{ site.formEndpoint ? 'Спасибо! Мы свяжемся с вами в ближайшее время.' : 'Открыли WhatsApp клуба с вашей заявкой — отправьте сообщение, и мы ответим.' }}
-    </p>
-    <p v-if="state === 'error'" class="form-note form-note--err">
-      Проверьте имя, телефон и согласие на обработку данных — или позвоните нам: <a :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a>.
+    <p v-if="state === 'error'" class="form-note form-note--err" role="alert">
+      Не получилось отправить. Попробуйте ещё раз или позвоните нам: <a :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a>.
     </p>
   </form>
 </template>

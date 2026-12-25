@@ -2,12 +2,17 @@
 import { useSeo } from '../composables/useSeo.js'
 import { SITE_URL, site, img, imgSet } from '../data/site.js'
 import { cards } from '../data/content.js'
+import { num, rub } from '../lib/format.js'
 import PageHero from '../components/PageHero.vue'
 import CtaBand from '../components/CtaBand.vue'
 
+// Без подключённого платежа карту оформляет менеджер по заявке — онлайн-оплату не обещаем
+const online = !!site.payments.cloudPaymentsId
+const price = (id) => cards.find((c) => c.id === id).price
+
 useSeo({
   title: 'Клубные карты и абонементы',
-  description: 'Годовые клубные карты «Фитнес Точки» в Косино и Новокосино: «Безлимит 365» — 29 600 ₽, «Льготная» — 26 900 ₽. Безлимитное посещение, заморозка на 30 дней, онлайн-оплата и рассрочка.',
+  description: `Годовые клубные карты «Фитнес Точки» в Косино и Новокосино: «Безлимит 365» — ${rub(price('bezlimit-365'))}, «Льготная» — ${rub(price('lgotnaya'))}. Безлимитное посещение, заморозка на 30 дней, ${online ? 'онлайн-оплата и ' : ''}рассрочка.`,
   path: '/cards',
   crumbs: [{ name: 'Карты', path: '/cards' }],
   ld: cards.map((c) => ({
@@ -20,7 +25,6 @@ useSeo({
     offers: { '@type': 'Offer', price: c.price, priceCurrency: 'RUB', availability: 'https://schema.org/InStock', url: `${SITE_URL}/cards/` },
   })),
 })
-const fmt = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' ')
 </script>
 
 <template>
@@ -35,16 +39,16 @@ const fmt = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' ')
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
             <h2 style="font-size:2.2rem">{{ c.title }}</h2><span class="chip">{{ c.badge }}</span>
           </div>
-          <div class="price__amount">{{ fmt(c.price) }}<small>₽ / год</small></div>
+          <div class="price__amount">{{ num(c.price) }}<small>₽&nbsp;/&nbsp;год</small></div>
           <p>{{ c.text }}</p>
-          <router-link class="btn" :to="{ path: '/checkout', query: { card: c.id } }">Купить онлайн</router-link>
+          <router-link class="btn" :to="{ path: '/checkout', query: { card: c.id } }">{{ online ? 'Купить онлайн' : 'Оформить карту' }}</router-link>
         </article>
       </div>
       <div class="split" style="margin-top:56px">
         <ul class="checks">
           <li>Безлимитное посещение в часы работы клуба</li>
           <li>Заморозка карты на 30 дней</li>
-          <li>Оплата банковской картой онлайн</li>
+          <li v-if="online">Оплата банковской картой онлайн</li>
           <li>Беспроцентная рассрочка и помесячная оплата — уточняйте у менеджера</li>
         </ul>
         <div v-reveal class="split__media" style="aspect-ratio:16/10"><img :src="img('card-gold.webp')" :srcset="imgSet('card-gold.webp')" sizes="(max-width: 720px) 92vw, 560px" alt="Клубная карта «Фитнес Точка»" loading="lazy" width="900" height="560" /></div>

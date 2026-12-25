@@ -33,7 +33,7 @@ export default defineConfig({
     crittersOptions: false,
     includedRoutes(paths) {
       const fixed = paths.filter((p) => !p.includes(':') && !p.includes('*'))
-      return [...fixed, ...coaches.map((c) => `/coaches/${c.slug}`), ...newsSlugs.map((s) => `/news/${s}`)]
+      return [...fixed, '/404', ...coaches.map((c) => `/coaches/${c.slug}`), ...newsSlugs.map((s) => `/news/${s}`)]
     },
   },
 })

@@ -11,7 +11,7 @@ useSeo({
   path: '/news',
   crumbs: [{ name: 'Новости и акции', path: '/news' }],
 })
-const fmt = (d) => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
+const fmt = (d) => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 </script>
 
 <template>

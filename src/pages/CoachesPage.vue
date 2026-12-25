@@ -2,6 +2,7 @@
 import { useSeo } from '../composables/useSeo.js'
 import { img } from '../data/site.js'
 import coaches from '../data/coaches.json'
+import { plural } from '../lib/format.js'
 import PageHero from '../components/PageHero.vue'
 import CtaBand from '../components/CtaBand.vue'
 
@@ -25,7 +26,7 @@ const groups = [
   <section class="section section--light" style="padding-top:clamp(64px,8vw,110px)">
     <div class="container">
       <template v-for="g in groups" :key="g.id">
-        <h2 class="group-title">{{ g.title }} <small>{{ coaches.filter((c) => c.group === g.id).length }} специалистов</small></h2>
+        <h2 class="group-title">{{ g.title }} <small>{{ plural(coaches.filter((c) => c.group === g.id).length, ['специалист', 'специалиста', 'специалистов']) }}</small></h2>
         <div class="coach-grid">
           <router-link v-for="(c, i) in coaches.filter((c) => c.group === g.id)" :key="c.slug" v-reveal="(i % 4) * 60" class="coach" :to="`/coaches/${c.slug}`">
             <img :src="img(c.photo.replace('img/', ''))" :alt="`${c.name}, ${c.role}`" loading="lazy" width="640" height="853" />

@@ -7,12 +7,28 @@ import { nav, site, img } from '../data/site.js'
 const solid = ref(false)
 const open = ref(false)
 const route = useRoute()
+const burger = ref(null)
+const menu = ref(null)
 const onScroll = () => (solid.value = window.scrollY > 24)
+const onKey = (e) => { if (e.key === 'Escape' && open.value) { open.value = false; burger.value?.focus() } }
+// Пока меню открыто, фокус не уходит на страницу под ним
+const onFocus = (e) => { if (open.value && !menu.value.contains(e.target) && !e.target.closest('.site-header')) burger.value?.focus() }
+let wide
+const onWide = () => { if (wide.matches) open.value = false }
 onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
+  document.addEventListener('keydown', onKey)
+  document.addEventListener('focusin', onFocus)
+  wide = window.matchMedia('(min-width: 1200px)')
+  wide.addEventListener('change', onWide)
 })
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  document.removeEventListener('keydown', onKey)
+  document.removeEventListener('focusin', onFocus)
+  wide?.removeEventListener('change', onWide)
+})
 watch(() => route.fullPath, () => (open.value = false))
 watch(open, (v) => {
   if (typeof document !== 'undefined') { document.body.style.overflow = v ? 'hidden' : ''; document.documentElement.style.overflow = v ? 'hidden' : '' }
@@ -31,15 +47,15 @@ watch(open, (v) => {
       <div class="header-actions">
         <a class="header-phone" :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a>
         <router-link class="btn btn--sm" to="/contacts#trial">Пробное занятие</router-link>
-        <button class="burger" :aria-expanded="open" aria-label="Меню" @click="open = !open">
+        <button ref="burger" type="button" class="burger" :aria-expanded="open" aria-controls="mobile-menu" :aria-label="open ? 'Закрыть меню' : 'Открыть меню'" @click="open = !open">
           <span /><span /><span />
         </button>
       </div>
     </div>
   </header>
-  <div class="mobile-menu" :class="{ 'is-open': open }">
+  <div id="mobile-menu" ref="menu" class="mobile-menu" :class="{ 'is-open': open }">
     <nav class="mm__links" aria-label="Мобильное меню">
-      <router-link v-for="(n, i) in nav" :key="n.to" :to="n.to" :style="{ '--i': i }">{{ n.label }}</router-link>
+      <router-link v-for="(n, i) in nav" :key="n.to" :to="n.to" :style="{ '--i': i }" @click="open = false">{{ n.label }}</router-link>
     </nav>
     <div class="mm__foot" :style="{ '--i': nav.length }">
       <a class="btn" :href="`tel:${site.phones.sales.href}`">{{ site.phones.sales.label }}</a>

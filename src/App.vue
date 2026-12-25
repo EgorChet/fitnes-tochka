@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import oswaldCyr from '@fontsource-variable/oswald/files/oswald-cyrillic-wght-normal.woff2?url'
@@ -20,7 +20,9 @@ const route = useRoute()
 // Плавающая плашка «Позвонить / Пробное занятие» показывается только если
 // на экране нет другой записи на пробное (кнопка, форма, баннер) — чтобы не дублировать.
 const barHidden = ref(false)
-const TRIAL_SEL = 'main a[href*="#trial"], main .lead, main .cta-band'
+const TRIAL_SEL = 'main a[href*="#trial"], main .lead, main .cta-band, .site-footer'
+// Там, где посетитель уже оформляет или отправил заявку, плашка только мешает
+const noBar = computed(() => /^\/(thanks|checkout|payment)(\/|$)/.test(route.path))
 let io = null
 const visible = new Set()
 const watchTrial = () => {
@@ -34,7 +36,8 @@ const watchTrial = () => {
   })
   document.querySelectorAll(TRIAL_SEL).forEach((el) => io.observe(el))
 }
-watch(() => route.fullPath, () => nextTick(() => setTimeout(watchTrial, 350)))
+watch(() => route.path + route.hash, () => nextTick(() => setTimeout(watchTrial, 350)))
+const skip = () => { const m = document.getElementById('main'); m.focus({ preventScroll: true }); m.scrollIntoView() }
 let raf = 0
 const onScroll = () => {
   if (raf) return
@@ -85,14 +88,15 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="bar" class="progress" aria-hidden="true" />
-  <a class="visually-hidden" href="#main">Перейти к содержимому</a>
+  <a class="skip" href="#main" @click.prevent="skip">Перейти к содержимому</a>
   <SiteHeader />
-  <main id="main">
-    <router-view />
+  <main id="main" tabindex="-1">
+    <!-- key: у каждой страницы свой заголовок, canonical и язык, поэтому при смене адреса страница создаётся заново -->
+    <router-view v-slot="{ Component, route: r }"><component :is="Component" :key="r.path" /></router-view>
   </main>
   <SiteFooter />
   <AppUpdateBanner />
-  <div class="mobile-bar" :class="{ 'is-hidden': barHidden }">
+  <div v-if="!noBar" class="mobile-bar" :class="{ 'is-hidden': barHidden }" :inert="barHidden">
     <a class="btn btn--ghost btn--sm" :href="`tel:${site.phones.sales.href}`">Позвонить</a>
     <router-link class="btn btn--sm" to="/contacts#trial">Пробное занятие</router-link>
   </div>

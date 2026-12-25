@@ -7,6 +7,6 @@ useSeo({ title: 'Страница не найдена', description: 'Такой
   <section class="notfound container">
     <h1>404</h1>
     <p class="muted">Такой страницы нет — возможно, она переехала.</p>
-    <div><router-link class="btn" to="/">На главную</router-link></div>
+    <div class="notfound__go"><router-link class="btn" to="/">На главную</router-link><router-link class="btn btn--ghost" to="/schedule">Расписание</router-link><router-link class="btn btn--ghost" to="/cards">Клубные карты</router-link></div>
   </section>
 </template>

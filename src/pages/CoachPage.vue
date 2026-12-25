@@ -4,15 +4,16 @@ import { useRoute } from 'vue-router'
 import { useSeo } from '../composables/useSeo.js'
 import { img, SITE_URL } from '../data/site.js'
 import coaches from '../data/coaches.json'
-import schedule from '../data/schedule.json'
+import { slots, sameName } from '../lib/schedule.js'
 import PageHero from '../components/PageHero.vue'
 import LeadForm from '../components/LeadForm.vue'
 import NotFound from './NotFoundPage.vue'
 
 const route = useRoute()
 const coach = computed(() => coaches.find((c) => c.slug === route.params.slug))
-const norm = (s) => s.toLowerCase().replace(/ё/g, 'е').split(/\s+/).sort().join(' ')
-const classes = computed(() => (coach.value ? [...new Set(schedule.filter((s) => norm(s.trainer) === norm(coach.value.name)).map((s) => s.title))] : []))
+const own = computed(() => (coach.value ? slots.filter((s) => sameName(s.trainer, coach.value.name)) : []))
+const classes = computed(() => [...new Set(own.value.map((s) => s.title))])
+const sched = (title) => ({ path: '/schedule', query: { ...(title && { class: title }), coach: own.value[0].trainer } })
 
 if (coach.value) {
   const c = coach.value
@@ -38,7 +39,7 @@ if (coach.value) {
         <div>
           <template v-if="coach.spec"><h2>Специализация</h2><p>{{ coach.spec }}</p></template>
           <template v-if="coach.about.length"><h2>О тренере</h2><p v-for="(a, i) in coach.about" :key="i">{{ a }}</p></template>
-          <template v-if="classes.length"><h2>Ведёт занятия</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><span v-for="c in classes" :key="c" class="chip chip--plain">{{ c }}</span></div></template>
+          <template v-if="classes.length"><h2>Ведёт занятия</h2><div class="chip-links"><router-link v-for="c in classes" :key="c" class="chip chip--plain" :to="sched(c)">{{ c }}</router-link></div><router-link class="link-arrow" :to="sched()">Расписание тренера</router-link></template>
           <div class="lead" style="margin-top:40px"><LeadForm :source="`Тренер: ${coach.name}`" :note="`Тренер: ${coach.name}`" title="Записаться к тренеру" text="Оставьте номер — согласуем удобное время." /></div>
         </div>
       </div>

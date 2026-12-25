@@ -11,7 +11,7 @@ import NotFound from './NotFoundPage.vue'
 
 const route = useRoute()
 const post = computed(() => news.find((n) => n.slug === route.params.slug))
-const fmt = (d) => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
+const fmt = (d) => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 if (post.value) {
   const p = post.value

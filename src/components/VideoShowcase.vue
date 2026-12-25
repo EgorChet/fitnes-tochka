@@ -40,10 +40,10 @@ const play = () => {
 <style>
 .vshow { position: relative; overflow: hidden; padding: clamp(56px, 9vw, 120px) 0; background: radial-gradient(800px 500px at 80% 50%, rgba(253, 0, 46, 0.22), transparent 70%), var(--bg-2); border-block: 1px solid var(--line); isolation: isolate; }
 .vshow__word { position: absolute; left: -2vw; top: 50%; transform: translateY(-50%); z-index: -1; font-family: var(--font-display); font-weight: 700; font-size: clamp(9rem, 30vw, 30rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.06); pointer-events: none; }
-.vshow__grid { display: grid; gap: 40px; align-items: center; }
+.vshow__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
 .vshow__text p { color: var(--muted); margin: 20px 0 0; max-width: 480px; }
-.vshow__facts { list-style: none; padding: 0; margin: 28px 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 22px clamp(18px, 4vw, 40px); }
-.vshow__facts li { border-left: 2px solid var(--accent); padding-left: 14px; }
+.vshow__facts { list-style: none; padding: 0; margin: 28px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 18px clamp(12px, 3vw, 32px); }
+.vshow__facts li { border-left: 2px solid var(--accent); padding-left: clamp(8px, 2vw, 14px); }
 .vshow__facts b { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 5vw, 2.2rem); line-height: 1; white-space: nowrap; }
 .vshow__facts span { display: block; margin-top: 6px; color: var(--muted); font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: 0.1em; }
 .vshow__stage { position: relative; display: grid; place-items: center; padding: 8px 0; }
@@ -60,11 +60,12 @@ const play = () => {
 .vshow__chip { position: absolute; z-index: 3; padding: 9px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; background: rgba(20, 20, 24, 0.85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); white-space: nowrap; animation: vfloat 5s ease-in-out infinite; }
 .vshow__chip::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; }
 .vshow__chip--a { top: 8%; left: 0; }
-.vshow__chip--b { top: 46%; right: 0; animation-delay: -1.6s; }
+.vshow__chip--b { top: 64%; right: 0; animation-delay: -1.6s; }
 .vshow__chip--c { bottom: 8%; left: 2%; animation-delay: -3.2s; }
 @keyframes vfloat { 50% { transform: translateY(-9px); } }
+@media (max-width: 640px) { .vshow__facts span { text-transform: none; letter-spacing: 0; } }
 @media (min-width: 900px) {
-  .vshow__grid { grid-template-columns: 1.1fr 1fr; gap: 60px; }
+  .vshow__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 60px; }
   .vshow__phone { width: 340px; }
   .vshow__chip--a { left: 6%; } .vshow__chip--b { right: 4%; } .vshow__chip--c { left: 10%; }
 }

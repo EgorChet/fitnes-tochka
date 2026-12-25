@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import { num } from '../lib/format.js'
 
 // Число «набегает» от нуля, когда блок попадает в экран.
 // В пререндере и без JS сразу показано итоговое значение.
@@ -9,7 +10,7 @@ const props = defineProps({
   duration: { type: Number, default: 2200 },
 })
 
-const fmt = (n) => Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ')
+const fmt = num
 const shown = ref(fmt(props.to))
 const el = ref(null)
 

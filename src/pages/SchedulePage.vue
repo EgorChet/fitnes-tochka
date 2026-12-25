@@ -1,10 +1,12 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useSeo } from '../composables/useSeo.js'
-import schedule from '../data/schedule.json'
-import coaches from '../data/coaches.json'
+import { days, slots, halls, ages, trainers, programNames, isProgram, programCount, sameName, minutes, moscowNow } from '../lib/schedule.js'
+import { plural } from '../lib/format.js'
 import PageHero from '../components/PageHero.vue'
 import CtaBand from '../components/CtaBand.vue'
+import SignupDialog from '../components/SignupDialog.vue'
 
 useSeo({
   title: 'Расписание групповых занятий',
@@ -13,32 +15,69 @@ useSeo({
   crumbs: [{ name: 'Расписание', path: '/schedule' }],
 })
 
-const days = [
-  { n: 1, short: 'Пн', full: 'Понедельник' },
-  { n: 2, short: 'Вт', full: 'Вторник' },
-  { n: 3, short: 'Ср', full: 'Среда' },
-  { n: 4, short: 'Чт', full: 'Четверг' },
-  { n: 5, short: 'Пт', full: 'Пятница' },
-  { n: 6, short: 'Сб', full: 'Суббота' },
-  { n: 0, short: 'Вс', full: 'Воскресенье' },
-]
-const today = new Date().getDay()
-const day = ref(1)
-const hall = ref('')
-const age = ref('')
-const halls = [...new Set(schedule.map((s) => s.hall).filter(Boolean))]
-const ages = [...new Set(schedule.map((s) => s.age).filter(Boolean))]
+const route = useRoute()
+const router = useRouter()
+const pick = ref(null) // занятие, на которое записываются
 
-const norm = (s) => s.toLowerCase().replace(/ё/g, 'е').split(/\s+/).sort().join(' ')
-const coachBySlug = new Map(coaches.map((c) => [norm(c.name), c.slug]))
-const link = (t) => coachBySlug.get(norm(t))
+// В пререндере — вся неделя (её видят поисковики и посетители без JS).
+// Время и фильтры из адреса подключаются после гидратации.
+const now = ref(null)
+let timer = 0
+onMounted(() => {
+  now.value = moscowNow()
+  timer = setInterval(() => (now.value = moscowNow()), 30_000)
+})
+onBeforeUnmount(() => clearInterval(timer))
 
-const list = computed(() =>
-  schedule
-    .filter((s) => s.day === day.value && (!hall.value || s.hall === hall.value) && (!age.value || s.age === age.value))
-    .sort((a, b) => a.start.localeCompare(b.start)),
+// Всё состояние живёт в адресе: ссылкой на выбранный день и программу можно поделиться
+const param = (k, ok) => computed(() => { const v = now.value && route.query[k]; return typeof v === 'string' && ok(v) ? v : '' })
+const program = param('class', (v) => programNames.includes(v))
+const coach = param('coach', (v) => trainers.some((t) => sameName(t, v)))
+const hall = param('hall', (v) => halls.includes(v))
+const age = param('age', (v) => ages.includes(v))
+const dayParam = param('day', (v) => v === 'all' || days.some((d) => String(d.n) === v))
+const day = computed(() => {
+  if (!now.value || dayParam.value === 'all') return 'all'
+  if (dayParam.value) return +dayParam.value
+  return program.value || coach.value ? 'all' : now.value.day // программу или тренера ищут по всей неделе
+})
+const set = (patch) => {
+  const query = { ...route.query, ...patch }
+  for (const k in query) if (query[k] === '') delete query[k]
+  router.replace({ query })
+}
+const filtered = computed(() => !!(program.value || coach.value || hall.value || age.value))
+const reset = () => set({ class: '', coach: '', hall: '', age: '' })
+
+const matched = computed(() =>
+  slots.filter((s) => (!program.value || isProgram(s, program.value)) && (!coach.value || sameName(s.trainer, coach.value)) && (!hall.value || s.hall === hall.value) && (!age.value || s.age === age.value)),
 )
-const counts = (n) => schedule.filter((s) => s.day === n).length
+const count = (n) => matched.value.filter((s) => s.day === n).length
+const groups = computed(() =>
+  days
+    .filter((d) => (day.value === 'all' ? count(d.n) : d.n === day.value))
+    .map((d) => ({ ...d, list: matched.value.filter((s) => s.day === d.n) })),
+)
+const words = ['занятие', 'занятия', 'занятий']
+
+// Сколько минут до начала: от текущего момента по кругу недели
+const WEEK = 7 * 1440
+const until = (s) => ((s.day - now.value.day) * 1440 + minutes(s.start) - now.value.min + 2 * WEEK - 1) % WEEK + 1 // начавшееся сейчас — уже не «ближайшее»
+const next = computed(() => {
+  if (!now.value) return null
+  return matched.value.reduce((a, s) => (!a || until(s) < until(a) ? s : a), null)
+})
+const state = (s) => {
+  if (!now.value) return ''
+  if (s.day === now.value.day) {
+    if (minutes(s.end) <= now.value.min) return 'past'
+    if (minutes(s.start) <= now.value.min) return 'live'
+  }
+  return until(s) === until(next.value) ? 'next' : '' // одновременные занятия отмечаем все
+}
+const dayOver = (g) => now.value?.day === g.n && g.list.length && g.list.every((s) => state(s) === 'past')
+const isToday = (n) => now.value?.day === n
+const dayName = (n) => days.find((d) => d.n === n).full.toLowerCase()
 </script>
 
 <template>
@@ -48,37 +87,62 @@ const counts = (n) => schedule.filter((s) => s.day === n).length
 
   <section class="section" style="padding-top:0">
     <div class="container">
-      <div class="tabs" role="tablist" aria-label="День недели">
-        <button v-for="d in days" :key="d.n" class="tab" role="tab" :aria-selected="day === d.n" @click="day = d.n">
-          <span>{{ d.short }}</span> <small class="muted">· {{ counts(d.n) }}</small>
+      <div class="daybar" role="group" aria-label="День недели">
+        <button v-for="d in days" :key="d.n" type="button" class="day" :class="{ 'is-empty': !count(d.n) }" :aria-pressed="day === d.n" :aria-label="`${d.full}${isToday(d.n) ? ', сегодня' : ''}, ${plural(count(d.n), words)}`" @click="set({ day: String(d.n) })">
+          <b>{{ d.short }}</b><small>{{ isToday(d.n) ? 'сегодня' : count(d.n) }}</small>
         </button>
-      </div>
-      <div class="filters" aria-label="Фильтры">
-        <button class="pill" :aria-pressed="!hall && !age" @click="hall = age = ''">Все</button>
-        <button v-for="h in halls" :key="h" class="pill" :aria-pressed="hall === h" @click="hall = hall === h ? '' : h">{{ h }}</button>
-        <button v-for="a in ages" :key="a" class="pill" :aria-pressed="age === a" @click="age = age === a ? '' : a">{{ a }}</button>
+        <button type="button" class="day" :aria-pressed="day === 'all'" :aria-label="`Вся неделя, ${plural(matched.length, words)}`" @click="set({ day: 'all' })"><b>Все</b><small>неделя</small></button>
       </div>
 
-      <h2 style="font-size:2rem;margin-bottom:18px">{{ days.find((d) => d.n === day).full }}</h2>
-      <div v-if="list.length" class="slots">
-        <article v-for="(s, i) in list" :key="i" class="slot">
-          <div class="slot__time">{{ s.start }}<small>до {{ s.end }}</small></div>
-          <div class="slot__title">
-            {{ s.title }}
-            <span v-if="s.recruiting" class="chip">Идёт набор</span>
-            <span v-if="s.booking" class="chip chip--plain">Нужна запись</span>
-          </div>
-          <div class="slot__meta">
-            <router-link v-if="link(s.trainer)" :to="`/coaches/${link(s.trainer)}`">{{ s.trainer }}</router-link>
-            <template v-else>{{ s.trainer }}</template>
-            <template v-if="s.hall"> · {{ s.hall }}</template>
-            <template v-if="s.age"> · {{ s.age }}</template>
-          </div>
-        </article>
+      <div class="sfilters" role="group" aria-label="Фильтры расписания">
+        <label class="sfilter"><span>Программа</span>
+          <select class="input" :value="program" @change="set({ class: $event.target.value })"><option value="">Все программы</option><option v-for="p in programNames" :key="p" :value="p">{{ p }} ({{ programCount(p) }})</option></select>
+        </label>
+        <label class="sfilter"><span>Тренер</span>
+          <select class="input" :value="trainers.find((t) => sameName(t, coach)) || ''" @change="set({ coach: $event.target.value })"><option value="">Все тренеры</option><option v-for="t in trainers" :key="t" :value="t">{{ t }}</option></select>
+        </label>
+        <label class="sfilter"><span>Зал</span>
+          <select class="input" :value="hall" @change="set({ hall: $event.target.value })"><option value="">Все залы</option><option v-for="h in halls" :key="h" :value="h">{{ h }}</option></select>
+        </label>
+        <label class="sfilter"><span>Возраст</span>
+          <select class="input" :value="age" @change="set({ age: $event.target.value })"><option value="">Любой</option><option v-for="a in ages" :key="a" :value="a">{{ a }}</option></select>
+        </label>
       </div>
-      <p v-else class="empty">В этот день по выбранным фильтрам занятий нет.</p>
+      <div class="sfound">
+        <p role="status">{{ day === 'all' ? 'Вся неделя' : days.find((d) => d.n === day).full }}: {{ plural(groups.reduce((n, g) => n + g.list.length, 0), words) }}</p>
+        <button v-if="filtered" type="button" class="more" @click="reset">Сбросить фильтры</button>
+      </div>
+
+      <template v-for="g in groups" :key="g.n">
+        <h2 v-if="g.list.length" class="sday">{{ g.full }} <span v-if="isToday(g.n)" class="chip">Сегодня</span></h2>
+        <p v-if="dayOver(g) && day !== 'all' && next && next.day !== g.n" class="sday__over">На сегодня занятия закончились. <button type="button" class="more" @click="set({ day: String(next.day) })">Ближайшее — {{ dayName(next.day) }}, {{ next.start }}</button></p>
+        <div v-if="g.list.length" class="slots">
+          <article v-for="s in g.list" :key="s.id" class="slot" :class="state(s) && `slot--${state(s)}`">
+            <div class="slot__time">{{ s.start }}<small>до {{ s.end }}</small></div>
+            <div class="slot__title">
+              <h3>{{ s.title }}</h3>
+              <span v-if="state(s) === 'live'" class="chip slot__live">Сейчас идёт</span>
+              <span v-if="state(s) === 'next'" class="chip slot__next">Ближайшее</span>
+              <span v-if="state(s) === 'past'" class="chip chip--plain">Прошло</span>
+              <span v-if="s.recruiting" class="chip">Идёт набор</span>
+              <span v-if="s.booking" class="chip chip--plain">Нужна запись</span>
+            </div>
+            <div class="slot__meta">
+              <span class="slot__who"><router-link v-if="s.coachSlug" :to="`/coaches/${s.coachSlug}`">{{ s.trainer }}</router-link><template v-else>{{ s.trainer }}</template></span>
+              <span class="slot__where">{{ [s.hall, s.age].filter(Boolean).join(' · ') }}</span>
+            </div>
+            <button type="button" class="slot__go" :aria-label="`Записаться: ${s.title}, ${dayName(s.day)}, ${s.start}`" @click="pick = s">Записаться</button>
+          </article>
+        </div>
+      </template>
+      <div v-if="!groups.some((g) => g.list.length)" class="empty">
+        <p>{{ day === 'all' ? 'По выбранным фильтрам занятий нет.' : 'В этот день по выбранным фильтрам занятий нет.' }}</p>
+        <button v-if="day !== 'all' && matched.length" type="button" class="btn btn--sm" @click="set({ day: 'all' })">Показать на неделе ({{ matched.length }})</button>
+        <button v-else type="button" class="btn btn--sm" @click="reset">Сбросить фильтры</button>
+      </div>
       <p class="muted" style="margin-top:28px;font-size:0.9rem">Расписание по состоянию на начало декабря 2026. Актуальное время и запись — по телефону отдела продаж.</p>
     </div>
   </section>
+  <SignupDialog v-model="pick" />
   <CtaBand />
 </template>

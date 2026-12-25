@@ -3,6 +3,7 @@ import { useSeo } from '../composables/useSeo.js'
 import { img, imgSet } from '../data/site.js'
 import { zones, advantages } from '../data/content.js'
 import PageHero from '../components/PageHero.vue'
+import ClampText from '../components/ClampText.vue'
 import CtaBand from '../components/CtaBand.vue'
 
 useSeo({
@@ -36,7 +37,7 @@ const lockers = [img('locker-1.webp'), img('locker-2.webp')]
       <div class="grid" style="margin-top:40px">
         <article v-for="it in z.items" :key="it.title" v-reveal class="card">
           <div class="card__media"><img :src="img(it.img)" :srcset="imgSet(it.img)" sizes="(max-width: 720px) 92vw, 560px" :alt="it.title" loading="lazy" width="800" height="600" /></div>
-          <div class="card__body"><h3>{{ it.title }}</h3><p>{{ it.text }}</p></div>
+          <div class="card__body"><h3>{{ it.title }}</h3><ClampText :text="it.text" :label="it.title" /></div>
         </article>
       </div>
     </div>

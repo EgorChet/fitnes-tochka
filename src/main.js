@@ -57,6 +57,7 @@ export const createApp = ViteSSG(
     base: import.meta.env.BASE_URL,
     scrollBehavior(to, from, saved) {
       if (saved) return saved
+      if (to.path === from.path && !to.hash) return false // смена фильтра в адресе не прокручивает страницу
       if (to.hash) return { el: to.hash, top: 90, behavior: 'smooth' }
       return { top: 0 }
     },

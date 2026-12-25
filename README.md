@@ -19,6 +19,7 @@ npm run preview    # посмотреть собранный сайт
 | Телефоны, адрес, реквизиты, соцсети, цифры «90+ тренажёров» | `src/data/site.js` |
 | Цены карт, программы, новости, отзывы, акции | `src/data/content.js` |
 | Расписание | `src/data/schedule.json` (поля: day 0–6 (0 = Вс), start, end, title, trainer, hall, age) |
+| Связь «программа → занятия в расписании» | `GROUPS` в `src/lib/schedule.js` |
 | Тренеры | `src/data/coaches.json` + фото в `public/img/coaches/` |
 | Политика и согласие | `src/data/legal.json` |
 
