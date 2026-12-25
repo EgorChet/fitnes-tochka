@@ -27,7 +27,7 @@ const base = import.meta.env.BASE_URL
         <a :href="`mailto:${site.email}`">{{ site.email }}</a>
       </div>
       <div class="legal-line">
-        <span>© {{ year }} {{ site.name }} · {{ site.legalName }}, ИНН {{ site.inn }}, КПП {{ site.kpp }}</span>
+        <span data-allow-mismatch="text">© {{ year }} {{ site.name }} · {{ site.legalName }}, ИНН {{ site.inn }}, КПП {{ site.kpp }}</span>
         <router-link to="/privacy">Конфиденциальность</router-link>
         <router-link to="/consent">Согласие на обработку данных</router-link>
         <a :href="`${base}docs/pravila-kluba.pdf`" target="_blank" rel="noopener">Правила клуба</a>
