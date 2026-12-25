@@ -50,7 +50,7 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
     <div class="container hero__inner">
       <div>
         <span class="eyebrow">Фитнес-клуб · Косино · Новокосино</span>
-        <h1>Меняй себя вместе с <em>Фитнес Точкой</em></h1>
+        <h1>Меняй себя <br>вместе с <em>Фитнес <br>Точкой</em></h1>
         <p class="hero__lead">Современный зал с панорамными окнами, 30+ групповых программ, детский клуб и SPA. Приходите на две пробные тренировки за 0 ₽ — самостоятельно и с тренером.</p>
         <div class="hero__cta">
           <router-link class="btn" to="/contacts#trial">Записаться на пробное</router-link>
