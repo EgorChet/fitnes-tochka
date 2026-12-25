@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><title>focus</title><pre id=o>wait</pre><div id=f></div><script>
+const sl=t=>new Promise(r=>setTimeout(r,t)),root=new URL('./',location).pathname
+async function one(w,h,p,open,pos){const i=document.createElement('iframe');i.width=w;i.height=h;f.append(i);i.src=root+p;await new Promise(r=>i.onload=r);const W=i.contentWindow,D=i.contentDocument;await sl(3200)
+ if(open){const b=[...D.querySelectorAll('main .slot button, main .slots button')].find(x=>/Записаться/.test(x.textContent));b.click();await sl(700)}
+ const btn=(open?D.querySelector('dialog'):D.querySelector('main')).querySelector('.lead button[type=submit],form button[type=submit],form .btn');const sc=open?D.querySelector('dialog'):W
+ const hd=D.querySelector('header').getBoundingClientRect().bottom
+ const y=btn.getBoundingClientRect().top; sc.scrollBy({top:pos==='top'?y-hd-10:y-h+80,behavior:'instant'});await sl(400)
+ const before=btn.getBoundingClientRect().top
+ btn.click();await sl(1300);const a=D.activeElement,r=a.getBoundingClientRect(),l=a.closest('.field')?.querySelector('label')?.getBoundingClientRect(),hb=open?D.querySelector('dialog').getBoundingClientRect().top:D.querySelector('header').getBoundingClientRect().bottom,bar=D.querySelector('.mobile-bar:not(.is-hidden)'),bt=!open&&bar?bar.getBoundingClientRect().top:h
+ const ok=l&&l.top>=hb-1&&r.bottom<=bt+1;return `${ok?'OK ':'BAD'} ${w}x${h} ${p}${open?' dialog':''} btn@${pos}(${Math.round(before)}) focus=${a.tagName}#${a.id} label ${l&&Math.round(l.top)} field ${Math.round(r.top)}-${Math.round(r.bottom)} header ${Math.round(hb)} bottomLimit ${Math.round(bt)}`}
+(async()=>{await navigator.serviceWorker.register(root+'sw.js');await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await sl(600);const J=[];for(const [w,h] of [[320,568],[390,700]])for(const pos of ['top','bottom'])for(const [p,d] of [['contacts',0],['checkout',0],['',0],['coaches/bakushin-aleksandr',0],['schedule',1]])J.push([w,h,p,d,pos])
+ const out=[];await Promise.all([0,1,2,3,4].map(async()=>{while(J.length){const j=J.shift();try{out.push(await one(...j))}catch(e){out.push('ERR '+j+' '+e)}o.textContent=out.join('\n')}}));o.textContent='DONE\n'+out.sort().join('\n')})()
+</script>
