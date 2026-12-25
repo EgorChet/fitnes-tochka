@@ -23,8 +23,8 @@ const tiles = computed(() =>
     <div class="container">
       <div v-reveal class="cta-band">
         <div>
-          <span class="eyebrow" style="color:#fff">Клубная карта</span>
-          <h2>Присоединяйся к нам</h2>
+          <span class="eyebrow">Клубная карта</span>
+          <h2>Присоединяйся к&nbsp;нам</h2>
           <p>Беспроцентная рассрочка, помесячная оплата и бесплатный тест-драйв клуба. Подберём карту под ваш график и бюджет.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <router-link class="btn" :to="main.to">{{ main.label }}</router-link>

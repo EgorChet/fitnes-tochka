@@ -1,3 +1,6 @@
+/** GitHub Pages открывает /schedule/ со слешем, ссылки сайта без него: это одна и та же страница */
+export const samePath = (p) => p.replace(/(.)\/$/, '$1')
+
 /** Фильтры расписания меняют только адрес: страницу при этом прокручивать нельзя.
  *  Любой другой переход (в том числе повторный клик по текущему пункту меню) ведёт к началу страницы. */
 let keep = false
@@ -10,5 +13,5 @@ export function scrollBehavior(to, from, saved) {
   if (stay) return false
   if (to.hash) return { el: to.hash, top: 90, behavior: 'smooth' }
   if (!from.matched.length) return false // первая загрузка: посетитель мог уже начать прокручивать
-  return { top: 0, behavior: to.path === from.path ? 'smooth' : 'instant' }
+  return { top: 0, behavior: samePath(to.path) === samePath(from.path) ? 'smooth' : 'instant' }
 }

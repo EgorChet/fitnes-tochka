@@ -1,7 +1,7 @@
 import { nextTick } from 'vue'
 import { ViteSSG } from 'vite-ssg'
 import { initAnalytics } from './lib/analytics.js'
-import { scrollBehavior } from './lib/scroll.js'
+import { scrollBehavior, samePath } from './lib/scroll.js'
 import App from './App.vue'
 import './styles/tokens.css'
 import './styles/main.css'
@@ -62,10 +62,12 @@ export const createApp = ViteSSG(
   ({ app, router, isClient }) => {
     app.directive('reveal', reveal)
     if (isClient) initAnalytics(router)
+    // /cards/index.html — тот же файл, что и /cards/, но роутер показывал на нём 404
+    if (isClient) router.beforeEach((to) => (to.path.endsWith('/index.html') ? { path: to.path.slice(0, -10), query: to.query, hash: to.hash, replace: true } : undefined))
     // После перехода фокус — в начало новой страницы: иначе клавиатура и диктор остаются на ссылке, которой уже нет
     if (isClient) {
       router.afterEach((to, from, failure) => {
-        if (failure || !from.matched.length || to.path === from.path) return
+        if (failure || !from.matched.length || samePath(to.path) === samePath(from.path)) return
         nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
       })
     }

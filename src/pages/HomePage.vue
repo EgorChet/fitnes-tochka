@@ -137,7 +137,7 @@ const gallery = ['gym-hero', 'gym-cardio-2', 'gym-rack', 'gym-bench', 'gym-tread
       <div class="grid">
         <router-link v-for="(n, i) in latest" :key="n.slug" v-reveal="i * 80" class="card" :to="`/news/${n.slug}`">
           <div class="card__media"><NewsVisual :post="n" /></div>
-          <div class="card__body"><span class="chip">{{ n.tag }}</span><h3>{{ n.title }}</h3><span class="link-arrow">Подробнее</span></div>
+          <div class="card__body"><h3>{{ n.title }}</h3><span class="link-arrow">Подробнее</span></div>
         </router-link>
       </div>
     </div>
