@@ -8,10 +8,16 @@ const playing = ref(false)
 // Ролик весит 28 МБ, качество не снижаем, поэтому качаем его только по нажатию: до этого показан постер
 const play = () => {
   const el = v.value
-  if (!el.src) el.src = `${base}video/fitnes-tochka.mp4`
+  if (!el.getAttribute('src')) el.src = `${base}video/fitnes-tochka.mp4`
   playing.value = true
   el.focus({ preventScroll: true })
   el.play().catch(() => { /* автозапуск запрещён или сеть: у видео остаются свои кнопки */ })
+}
+// ролик не загрузился: возвращаем постер с кнопкой, чтобы можно было нажать ещё раз
+const failed = () => {
+  if (!v.value?.getAttribute('src')) return
+  v.value.removeAttribute('src')
+  playing.value = false
 }
 </script>
 
@@ -28,9 +34,9 @@ const play = () => {
         </ul>
         <router-link class="btn" to="/contacts#trial">Записаться на пробное</router-link>
       </div>
-      <div v-reveal="120" class="vshow__stage">
+      <div v-reveal="120" class="vshow__stage" :class="{ 'is-playing': playing }">
         <div class="vshow__phone" :class="{ 'is-playing': playing }">
-          <video ref="v" :poster="`${base}video/poster.webp`" :controls="playing" controlslist="nodownload" playsinline preload="none" tabindex="-1" width="1080" height="1920" @ended="playing = false" />
+          <video ref="v" :poster="`${base}video/poster.webp`" :controls="playing" controlslist="nodownload" playsinline preload="none" tabindex="-1" width="1080" height="1920" @ended="playing = false" @error="failed" />
           <button v-if="!playing" type="button" class="vshow__play" aria-label="Смотреть видео" @click="play"><i /></button>
         </div>
         <span class="vshow__chip vshow__chip--a">Тренажёрный зал</span>
@@ -63,6 +69,9 @@ const play = () => {
 @keyframes vpulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
 .vshow__chip { position: absolute; z-index: 3; padding: 9px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; background: rgba(20, 20, 24, 0.85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); white-space: nowrap; animation: vfloat 5s ease-in-out infinite; }
 .vshow__chip::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; }
+/* во время просмотра подписи уходят: одна из них закрывала кнопки плеера */
+.vshow__chip { transition: opacity 0.3s, visibility 0s; }
+.is-playing .vshow__chip { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
 .vshow__chip--a { top: 8%; left: 0; }
 .vshow__chip--b { top: 64%; right: 0; animation-delay: -1.6s; }
 .vshow__chip--c { bottom: 8%; left: 2%; animation-delay: -3.2s; }

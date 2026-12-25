@@ -38,7 +38,7 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); text-transform: uppercase; line-height: 1.02; letter-spacing: 0.01em; font-weight: 700; }
-h1 { font-size: clamp(2.6rem, 8vw, 6.4rem); font-weight: 700; line-height: 1.02; }
+h1 { font-size: clamp(2.6rem, 8vw, 6.4rem); font-weight: 700; line-height: 1.08; }
 h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
 h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.1; }
 p { margin: 0 0 1em; }
@@ -188,7 +188,7 @@ em { font-style: normal; color: var(--accent); }
 @media (min-width: 900px) { .cta-band { grid-template-columns: 1.2fr 1fr; align-items: center; } }
 
 /* ---------- Отзывы ---------- */
-.reviews { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; margin-inline: -20px; padding-inline: 20px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+.reviews { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding-bottom: 14px; margin-inline: -20px; padding-inline: 20px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
 .review { flex: 0 0 min(360px, 84%); scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 16px; }
 .review p { margin: 0; color: #d6d6dc; font-size: 0.97rem; flex: 1; }
 .review footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; }
@@ -235,6 +235,7 @@ select.input option { background: #16161b; color: #f5f5f7; }
 .sday { display: flex; align-items: center; gap: 12px; font-size: 1.7rem !important; margin: 22px 0 14px; }
 .sday .chip { font-family: var(--font-body); letter-spacing: 0.04em; text-transform: none; align-self: center; }
 .sday__over { margin: -4px 0 14px; color: var(--muted); font-size: 0.95rem; }
+.sday__past { display: block; margin: -4px 0 14px; color: var(--muted); }
 .slots + .sday { margin-top: 36px; }
 .slots { display: grid; gap: 10px; }
 .slot { display: grid; grid-template-columns: 112px 1fr auto; gap: 6px 20px; align-items: center; padding: 18px 22px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line); transition: border-color 0.25s, background 0.25s; }
@@ -589,8 +590,8 @@ em { font-weight: inherit; }
 
 /* ===== v3 · спортивный постер: ритм светлых/тёмных секций, угловатая форма ===== */
 :root { --radius: 14px; --radius-sm: 10px; }
-h1, h2, h3, h4 { text-transform: uppercase; }
-h2 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); line-height: 0.98; letter-spacing: 0.005em; }
+h1, h2, h3, h4 { text-transform: uppercase; text-wrap: balance; }
+h2 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); line-height: 1.06; letter-spacing: 0.005em; } /* 1.06: точки «Ё» и «Й» не касаются строки выше */
 h2 em, h1 em { font-style: normal; color: var(--accent); }
 .section-head h2, .split h2, .lead h2 { font-weight: 700; }
 
@@ -628,7 +629,9 @@ h2 em, h1 em { font-style: normal; color: var(--accent); }
 
 /* первый экран: плакат */
 .hero { min-height: 100svh; padding-bottom: clamp(70px, 9vw, 120px); }
-.hero h1 { font-size: clamp(2.6rem, 8.4vw, 7.4rem); line-height: 0.94; max-width: 12ch; letter-spacing: 0; }
+.hero h1 { font-size: clamp(2.6rem, 8.4vw, 7.4rem); line-height: 1.08; max-width: 12ch; letter-spacing: 0; }
+/* на невысоком ноутбуке кнопки первого экрана оказывались под сгибом: заголовок учитывает и высоту окна */
+@media (min-width: 900px) { .hero h1 { font-size: clamp(3.4rem, min(8.4vw, 11.4svh), 7.4rem); } }
 .hero h1 em { display: block; color: var(--accent); -webkit-text-stroke: 0; text-shadow: 0 0 60px rgba(253, 0, 46, 0.45); }
 .hero::before { background: linear-gradient(90deg, rgba(10, 10, 12, 0.88) 0%, rgba(10, 10, 12, 0.5) 55%, rgba(10, 10, 12, 0.2) 100%), linear-gradient(0deg, rgba(10, 10, 12, 0.9) 0%, transparent 35%), radial-gradient(900px 500px at 8% 85%, rgba(253, 0, 46, 0.35), transparent 62%); }
 .hero__lead { max-width: 560px; border-left: 3px solid var(--accent); padding-left: 18px; }
@@ -685,6 +688,7 @@ main { overflow-x: clip; }
 .hero .eyebrow, .section--red .eyebrow { color: inherit; }
 .hero .eyebrow { color: var(--c-on-brand); }
 .section--red .eyebrow { color: var(--c-brand-strong); }
+.cta-band .eyebrow { background: rgba(10, 10, 12, 0.22); color: #fff; }
 .chip--plain { color: #e4e4ea; }
 .slot__meta a { display: inline-block; padding-block: 0.65rem; margin-block: -0.65rem; }
 .link-arrow { padding-block: 0.6rem; }

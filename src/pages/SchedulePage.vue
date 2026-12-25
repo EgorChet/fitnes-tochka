@@ -78,6 +78,10 @@ const state = (s) => {
   return until(s) === until(next.value) ? 'next' : '' // одновременные занятия отмечаем все
 }
 const dayOver = (g) => now.value?.day === g.n && g.list.length && g.list.every((s) => state(s) === 'past')
+// Сегодня днём первый экран телефона занимали прошедшие занятия: сворачиваем их, ближайшее видно сразу
+const showPast = ref(false)
+const pastToday = (g) => (day.value === 'all' || showPast.value || dayOver(g) ? 0 : g.list.filter((s) => state(s) === 'past').length)
+const shown = (g) => (pastToday(g) ? g.list.filter((s) => state(s) !== 'past') : g.list)
 const isToday = (n) => now.value?.day === n
 const dayName = (n) => days.find((d) => d.n === n).full.toLowerCase()
 </script>
@@ -118,8 +122,9 @@ const dayName = (n) => days.find((d) => d.n === n).full.toLowerCase()
       <template v-for="g in groups" :key="g.n">
         <h2 v-if="g.list.length" class="sday">{{ g.full }} <span v-if="isToday(g.n)" class="chip">Сегодня</span></h2>
         <p v-if="dayOver(g) && day !== 'all' && next && next.day !== g.n" class="sday__over">На сегодня занятия закончились. <button type="button" class="more" @click="set({ day: String(next.day) })">Ближайшее — {{ dayName(next.day) }}, {{ next.start }}</button></p>
+        <button v-if="pastToday(g)" type="button" class="more sday__past" @click="showPast = true">Показать прошедшие ({{ pastToday(g) }})</button>
         <div v-if="g.list.length" class="slots">
-          <article v-for="s in g.list" :key="s.id" class="slot" :class="state(s) && `slot--${state(s)}`">
+          <article v-for="s in shown(g)" :key="s.id" class="slot" :class="state(s) && `slot--${state(s)}`">
             <div class="slot__time">{{ s.start }}<small>до {{ s.end }}</small></div>
             <div class="slot__title">
               <h3>{{ s.title }}</h3>
