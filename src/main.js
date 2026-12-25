@@ -1,7 +1,7 @@
 import { nextTick } from 'vue'
 import { ViteSSG } from 'vite-ssg'
 import { initAnalytics } from './lib/analytics.js'
-import { scrollBehavior, samePath } from './lib/scroll.js'
+import { scrollBehavior, samePath, focusBlock } from './lib/scroll.js'
 import App from './App.vue'
 import './styles/tokens.css'
 import './styles/main.css'
@@ -68,7 +68,7 @@ export const createApp = ViteSSG(
     if (isClient) {
       router.afterEach((to, from, failure) => {
         if (failure || !from.matched.length || (samePath(to.path) === samePath(from.path) && (!to.hash || to.hash === from.hash))) return
-        nextTick(() => (document.getElementById(to.hash.slice(1)) || document.getElementById('main'))?.focus({ preventScroll: true }))
+        nextTick(() => focusBlock(document.getElementById(to.hash.slice(1)) || document.getElementById('main')))
       })
     }
     if (isClient) {
