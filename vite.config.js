@@ -17,7 +17,8 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   define: { __APP_BUILD_ID__: JSON.stringify(buildId) },
   plugins: [
-    vue(),
+    // HYDRATION_DETAILS=1 — подробности о расхождениях разметки в консоли, для проверки
+    vue({ features: { prodHydrationMismatchDetails: !!process.env.HYDRATION_DETAILS } }),
     {
       name: 'app-build-version',
       closeBundle() {
@@ -28,7 +29,7 @@ export default defineConfig({
   ],
   ssgOptions: {
     script: 'async',
-    formatting: 'minify',
+    formatting: 'none', // сжатие HTML съедало пробелы, и Vue видел расхождение с готовой разметкой
     dirStyle: 'nested',
     crittersOptions: false,
     includedRoutes(paths) {

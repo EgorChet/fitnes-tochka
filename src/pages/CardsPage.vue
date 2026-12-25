@@ -36,7 +36,7 @@ useSeo({
     <div class="container">
       <div class="price-grid">
         <article v-for="(c, i) in cards" :key="c.id" v-reveal="i * 90" class="price" :class="{ 'price--featured': c.featured }">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
             <h2 style="font-size:2.2rem">{{ c.title }}</h2><span class="chip">{{ c.badge }}</span>
           </div>
           <div class="price__amount">{{ num(c.price) }}<small>₽&nbsp;/&nbsp;год</small></div>

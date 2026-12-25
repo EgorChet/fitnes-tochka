@@ -6,7 +6,7 @@ import { useSeo } from '../composables/useSeo.js'
 import { site } from '../data/site.js'
 import { cards } from '../data/content.js'
 import { rub } from '../lib/format.js'
-import { validPhone, validEmail, prettyPhone, focusInvalid } from '../lib/lead.js'
+import { validPhone, shortMobile, validEmail, prettyPhone, focusInvalid } from '../lib/lead.js'
 import PageHero from '../components/PageHero.vue'
 import LeadForm from '../components/LeadForm.vue'
 
@@ -26,7 +26,7 @@ const form = ref(null)
 const tried = ref(false)
 const err = computed(() => !tried.value ? {} : {
   name: name.value.trim() ? '' : 'Укажите ФИО',
-  phone: validPhone(phone.value) ? '' : 'Укажите телефон — не меньше 10 цифр',
+  phone: validPhone(phone.value) ? '' : shortMobile(phone.value) ? 'Проверьте номер: похоже, не хватает одной цифры' : 'Укажите телефон — не меньше 10 цифр',
   email: validEmail(email.value) ? '' : 'Проверьте email — на него придёт чек',
   agree: agree.value ? '' : 'Нужно согласие на обработку данных',
 })

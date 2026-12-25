@@ -286,15 +286,18 @@ select.input option { background: #16161b; color: #f5f5f7; }
 .price__amount { font-family: var(--font-display); font-weight: 900; font-size: clamp(3.4rem, 7vw, 5rem); line-height: 1; }
 .price__amount small { font-size: 0.4em; margin-left: 6px; color: var(--muted); font-weight: 700; }
 .price p { color: var(--muted); margin: 0; }
+.price .chip { white-space: nowrap; }
 .price .btn { margin-top: auto; align-self: flex-start; }
 
 /* ---------- Оформление ---------- */
 .checkout { display: grid; gap: 28px; }
+.checkout > *, .checkout fieldset, .choice span { min-width: 0; } /* fieldset по умолчанию не уже содержимого: на 320 px карточки вылезали за поле */
 @media (min-width: 900px) { .checkout { grid-template-columns: 1.2fr 1fr; align-items: start; } }
 .choice { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
 .choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .choice input { accent-color: var(--accent); width: 18px; height: 18px; }
 .choice b { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 359px) { .choice { padding-inline: 14px; gap: 10px; } .choice span b { white-space: normal; } }
 .summary { position: sticky; top: calc(var(--header-h) + 20px); padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
 .summary .row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .summary .total { font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; }

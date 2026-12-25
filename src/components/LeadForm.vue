@@ -3,7 +3,7 @@ import { ref, computed, useId, watchEffect } from 'vue'
 import { useRouter } from 'vue-router'
 import { site } from '../data/site.js'
 import { goal, attribution, attributionLine } from '../lib/analytics.js'
-import { lastLead, validPhone, prettyPhone, focusInvalid } from '../lib/lead.js'
+import { lastLead, validPhone, shortMobile, prettyPhone, focusInvalid } from '../lib/lead.js'
 import { draft } from '../lib/draft.js'
 
 const router = useRouter()
@@ -28,7 +28,7 @@ const uid = useId()
 const tried = ref(false)
 const err = computed(() => !tried.value ? {} : {
   name: name.value.trim() ? '' : 'Напишите, как к вам обращаться',
-  phone: validPhone(phone.value) ? '' : 'Укажите телефон — не меньше 10 цифр',
+  phone: validPhone(phone.value) ? '' : shortMobile(phone.value) ? 'Проверьте номер: похоже, не хватает одной цифры' : 'Укажите телефон — не меньше 10 цифр',
   agree: agree.value ? '' : 'Нужно согласие на обработку данных',
 })
 
