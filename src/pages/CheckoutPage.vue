@@ -7,6 +7,7 @@ import { site } from '../data/site.js'
 import { cards } from '../data/content.js'
 import { rub } from '../lib/format.js'
 import { validPhone, shortMobile, validEmail, prettyPhone, focusInvalid } from '../lib/lead.js'
+import { showFocused } from '../lib/scroll.js'
 import PageHero from '../components/PageHero.vue'
 import LeadForm from '../components/LeadForm.vue'
 
@@ -51,7 +52,7 @@ function loadWidget() {
 async function pay() {
   error.value = ''
   tried.value = true
-  if (Object.values(err.value).some(Boolean)) return focusInvalid(form.value)
+  if (Object.values(err.value).some(Boolean)) return focusInvalid(form.value).then(showFocused)
   goal('checkout_start')
   busy.value = true
   try {

@@ -5,6 +5,7 @@ import { site } from '../data/site.js'
 import { goal, attribution, attributionLine } from '../lib/analytics.js'
 import { lastLead, validPhone, shortMobile, prettyPhone, focusInvalid } from '../lib/lead.js'
 import { draft } from '../lib/draft.js'
+import { showFocused } from '../lib/scroll.js'
 
 const router = useRouter()
 
@@ -42,7 +43,7 @@ async function submit() {
   tried.value = true
   if (err.value.name || err.value.phone || err.value.agree) {
     state.value = 'idle'
-    return focusInvalid(form.value)
+    return focusInvalid(form.value).then(showFocused)
   }
   state.value = 'sending'
   if (site.formEndpoint) {
