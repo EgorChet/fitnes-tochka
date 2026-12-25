@@ -1,0 +1,1 @@
+var e=e=>Math.round(e).toLocaleString(`ru-RU`).replace(/\s/g,`\xA0`),t=t=>`${e(t)} ₽`,n=(e,[t,n,r])=>{let i=e%10,a=e%100;return`${e} ${i===1&&a!==11?t:i>=2&&i<=4&&(a<12||a>14)?n:r}`};export{n,t as r,e as t};
