@@ -17,8 +17,9 @@ export function scrollBehavior(to, from, saved) {
 }
 
 /** Поле с ошибкой видно целиком, вместе с подписью: браузер не прокручивает, если поле хоть краем на экране, и оно оставалось под шапкой.
- *  Отступы под шапку и нижнюю плашку берутся из scroll-padding. */
-export const showFocused = () => document.activeElement?.closest('.field, label')?.scrollIntoView({ block: 'nearest' })
+ *  Отступы под шапку и нижнюю плашку берутся из scroll-padding.
+ *  instant: плавная прокрутка изредка не срабатывала сразу после focus(), и поле оставалось под шапкой. */
+export const showFocused = () => document.activeElement?.closest('.field, label')?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
 
 /** Переводит фокус в начало блока (после перехода или по ссылке «Перейти к содержимому»).
  *  tabindex стоит, только пока фокус здесь: с постоянным нажатие на обычный текст и Tab отбрасывали в начало блока. */
