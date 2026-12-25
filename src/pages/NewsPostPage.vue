@@ -52,7 +52,7 @@ if (post.value) {
             <p v-if="b.p">{{ b.p }}</p>
             <ul v-if="b.list"><li v-for="li in b.list" :key="li">{{ li }}</li></ul>
           </template>
-          <div id="offer" tabindex="-1" class="lead" style="margin-top:48px"><LeadForm :source="`Новость: ${post.title}`" :note="`Новость: ${post.title}`" title="Узнать условия" text="Оставьте номер — расскажем подробности и подберём вариант." /></div>
+          <div id="offer" class="lead" style="margin-top:48px"><LeadForm :source="`Новость: ${post.title}`" :note="`Новость: ${post.title}`" title="Узнать условия" text="Оставьте номер — расскажем подробности и подберём вариант." /></div>
         </div>
       </div>
     </section>

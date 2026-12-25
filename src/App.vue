@@ -10,7 +10,7 @@ import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import AppUpdateBanner from './components/AppUpdateBanner.vue'
 import { site } from './data/site.js'
-import { samePath } from './lib/scroll.js'
+import { samePath, focusBlock } from './lib/scroll.js'
 
 // Шрифты грузим заранее — меньше «прыжков» текста при загрузке
 useHead({ link: [oswaldCyr, oswaldLat, interCyr, interLat].map((href) => ({ rel: 'preload', as: 'font', type: 'font/woff2', href, crossorigin: 'anonymous' })) })
@@ -38,7 +38,7 @@ const watchTrial = () => {
   document.querySelectorAll(TRIAL_SEL).forEach((el) => io.observe(el))
 }
 watch(() => route.path + route.hash, () => nextTick(() => setTimeout(watchTrial, 350)))
-const skip = () => { const m = document.getElementById('main'); m.focus({ preventScroll: true }); m.scrollIntoView() }
+const skip = () => { const m = document.getElementById('main'); focusBlock(m); m.scrollIntoView() }
 let raf = 0
 const onScroll = () => {
   if (raf) return
@@ -91,7 +91,7 @@ onBeforeUnmount(() => {
   <div ref="bar" class="progress" aria-hidden="true" />
   <a class="skip" href="#main" @click.prevent="skip">Перейти к содержимому</a>
   <SiteHeader />
-  <main id="main" tabindex="-1">
+  <main id="main">
     <!-- key: у каждой страницы свой заголовок, canonical и язык, поэтому при смене адреса страница создаётся заново -->
     <router-view v-slot="{ Component, route: r }"><component :is="Component" :key="samePath(r.path)" /></router-view>
   </main>

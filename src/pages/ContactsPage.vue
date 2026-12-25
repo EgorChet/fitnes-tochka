@@ -39,7 +39,7 @@ const note = computed(() => (ready.value && route.query.topic === 'trade-in' ? '
           <a class="btn btn--ghost btn--sm" :href="site.social.vk" target="_blank" rel="noopener"><SocialIcon name="vk" />ВКонтакте</a>
         </div>
       </div>
-      <div id="trial" tabindex="-1" class="lead">
+      <div id="trial" class="lead">
         <LeadForm source="Контакты" :note="note" title="Две пробные тренировки за 0 ₽" text="Одна — самостоятельно, вторая — с тренером на ваш выбор. Оставьте номер, согласуем время." with-message />
       </div>
     </div>
