@@ -1,0 +1,585 @@
+{
+  "\u0000vite/modulepreload-polyfill.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "\u0000vite/preload-helper.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "index.html": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/@fontsource-variable/oswald/files/oswald-cyrillic-wght-normal.woff2?url": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2?url": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/@unhead/vue/dist/client.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/@unhead/vue/dist/shared/vue.BT5UveGE.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/@unhead/vue/dist/shared/vue.CRUyf2JW.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/@vue/shared/dist/shared.esm-bundler.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/hookable/dist/index.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.7KbVEryd.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.BL7LA3bQ.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.BP2aBciP.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.CEJWGQDg.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.CErFnYz-.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.CcIz-1wG.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.CddW0PJl.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.YQ96Bmg0.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/unhead/dist/shared/unhead.mZmt1d9n.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/vite-ssg/dist/index.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/vite-ssg/dist/shared/vite-ssg.C6pK7rvr.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/vite-ssg/dist/shared/vite-ssg.ETIvV-80.mjs": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/vue-router/dist/RouterLink-CPUnr16d.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/vue-router/dist/RouterView-CuTPa8eW.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/vue-router/dist/devtools-BbgG-2Xl.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/vue-router/dist/injectionSymbols-B38fr3Ur.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/vue-router/dist/useApi--qCRhwkd.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "node_modules/vue-router/dist/vue-router.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/App.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/components/AppUpdateBanner.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/components/AppUpdateBanner.vue?vue&type=style&index=0&lang.css": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/components/ClampText.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/ClampText-DEq1ybb_.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/ClampText-DRgQf8AI.css"
+  ],
+  "src/components/ClampText.vue?vue&type=style&index=0&lang.css": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/ClampText-DEq1ybb_.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/ClampText-DRgQf8AI.css"
+  ],
+  "src/components/CountUp.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-D-yFYUA3.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-CD2XA4Ue.css"
+  ],
+  "src/components/CountUp.vue?vue&type=style&index=0&lang.css": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-D-yFYUA3.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-CD2XA4Ue.css"
+  ],
+  "src/components/CtaBand.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/CtaBand-tJs3RlnJ.js"
+  ],
+  "src/components/LeadForm.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/LeadForm-CLQ2GAos.js"
+  ],
+  "src/components/NewsVisual.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/NewsVisual-5jNYqEIT.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/NewsVisual-p1CZmH-d.css"
+  ],
+  "src/components/NewsVisual.vue?vue&type=style&index=0&lang.css": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/NewsVisual-5jNYqEIT.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/NewsVisual-p1CZmH-d.css"
+  ],
+  "src/components/PageHero.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/PageHero-Bl5cfXyT.js"
+  ],
+  "src/components/ReviewsSection.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-D-yFYUA3.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-CD2XA4Ue.css"
+  ],
+  "src/components/SignupDialog.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/SchedulePage-BH4m6QQf.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/SchedulePage-MVYPSTMM.css"
+  ],
+  "src/components/SignupDialog.vue?vue&type=style&index=0&lang.css": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/SchedulePage-BH4m6QQf.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/SchedulePage-MVYPSTMM.css"
+  ],
+  "src/components/SiteFooter.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/components/SiteHeader.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/components/SocialIcon.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/components/SocialIcon.vue?vue&type=style&index=0&lang.css": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/components/VideoShowcase.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-D-yFYUA3.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-CD2XA4Ue.css"
+  ],
+  "src/components/VideoShowcase.vue?vue&type=style&index=0&lang.css": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-D-yFYUA3.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-CD2XA4Ue.css"
+  ],
+  "src/composables/useAppUpdate.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/composables/useSeo.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/useSeo-E7pW-Aew.js"
+  ],
+  "src/data/coaches.json": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/coaches-BmhtkRU9.js"
+  ],
+  "src/data/content.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/content-Baemy9Cs.js"
+  ],
+  "src/data/icons.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/data/imgm.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/data/legal.json": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/LegalPage-B5vLwTWP.js"
+  ],
+  "src/data/schedule.json": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/schedule-BTbQplLg.js"
+  ],
+  "src/data/site.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/lib/analytics.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/lib/draft.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/LeadForm-CLQ2GAos.js"
+  ],
+  "src/lib/format.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/format-i-Y6BLt3.js"
+  ],
+  "src/lib/lead.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/lead-ChE_1OKJ.js"
+  ],
+  "src/lib/schedule.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/schedule-BTbQplLg.js"
+  ],
+  "src/lib/scroll.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/main.js": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/pages/AboutPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/AboutPage-RgWcCRuI.js"
+  ],
+  "src/pages/CardsPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/CardsPage-B-4CEPTD.js"
+  ],
+  "src/pages/CheckoutPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/CheckoutPage-Dn79yZV1.js"
+  ],
+  "src/pages/CoachPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/CoachPage-BGU256JD.js"
+  ],
+  "src/pages/CoachesPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/CoachesPage-Cl2rJW5Q.js"
+  ],
+  "src/pages/ContactsPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/ContactsPage-DhNqfU0E.js"
+  ],
+  "src/pages/HomePage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-D-yFYUA3.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/HomePage-CD2XA4Ue.css"
+  ],
+  "src/pages/KidsPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/KidsPage-Bugx_kin.js"
+  ],
+  "src/pages/LegalPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/LegalPage-B5vLwTWP.js"
+  ],
+  "src/pages/NewsPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/NewsPage-Bf_NrMI5.js"
+  ],
+  "src/pages/NewsPostPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/NewsPostPage-B6Roi4L6.js"
+  ],
+  "src/pages/NotFoundPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/NotFoundPage-DmTnoBI9.js"
+  ],
+  "src/pages/PaymentResultPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/PaymentResultPage-DDEOiDG_.js"
+  ],
+  "src/pages/ProgramsPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/ProgramsPage-BJP-wVhq.js"
+  ],
+  "src/pages/SchedulePage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/SchedulePage-BH4m6QQf.js",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/SchedulePage-MVYPSTMM.css"
+  ],
+  "src/pages/SpaPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/SpaPage-OQT0Qigk.js"
+  ],
+  "src/pages/ThanksPage.vue": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/ThanksPage-fTue6zEK.js"
+  ],
+  "src/styles/ds.css": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/styles/main.css": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ],
+  "src/styles/tokens.css": [
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-wght-normal-CzS3kehr.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-cyrillic-ext-wght-normal-DLWmRmaW.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-vietnamese-wght-normal-Tdf5mmdl.woff2",
+    "/EgorChet/fitnes-tochka/claude/audit-fitnes-tochka-cy9kpd/preview4/assets/oswald-latin-ext-wght-normal-Dj_1K-Kw.woff2"
+  ]
+}
