@@ -14,7 +14,7 @@ function walk(dir, rel = '') {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f)
     if (!statSync(p).isDirectory() || f === 'assets' || f === 'img') continue
-    if (existsSync(join(p, 'index.html')) && !skip.has(f) && !rel.startsWith('payment')) routes.push(`${rel}/${f}/`)
+    if (existsSync(join(p, 'index.html')) && !skip.has(f) && !rel.startsWith('/payment')) routes.push(`${rel}/${f}/`)
     walk(p, `${rel}/${f}`)
   }
 }
