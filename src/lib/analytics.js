@@ -44,10 +44,11 @@ function detectOrganic(ref) {
   let host = ''
   try { host = new URL(ref).hostname.replace(/^www\./, '') } catch { return { source: 'direct', medium: 'none' } }
   if (host === location.hostname.replace(/^www\./, '')) return null
+  // раньше поисковиков: gemini.google.com и alice.yandex.ru — это ИИ-сервисы
+  if (/chatgpt|openai|perplexity|claude\.ai|gemini|copilot|alice/.test(host)) return { source: host, medium: 'ai' }
   if (/(^|\.)(ya|yandex)\./.test(host)) return { source: 'yandex', medium: 'organic' }
   if (/google\./.test(host)) return { source: 'google', medium: 'organic' }
   if (/bing\.com|duckduckgo|mail\.ru|rambler/.test(host)) return { source: host, medium: 'organic' }
-  if (/chatgpt|openai|perplexity|claude\.ai|gemini|copilot|alice|yandex\.ru\/alice/.test(host)) return { source: host, medium: 'ai' }
   return { source: host, medium: 'referral' }
 }
 
@@ -72,11 +73,15 @@ export function attribution() {
   try { return JSON.parse(sessionStorage.getItem(ATTR_KEY) || '{}') } catch { return {} }
 }
 
+const MEDIUM = { organic: 'поиск', cpc: 'реклама', ai: 'ИИ-сервис', referral: 'ссылка с сайта' }
+/** Строка для менеджера в тексте заявки. Её видит и посетитель, поэтому пишем словами, а прямой заход не упоминаем. */
 export function attributionLine() {
   const a = attribution()
-  const parts = [a.utm_source && `source=${a.utm_source}`, a.utm_medium && `medium=${a.utm_medium}`, a.utm_campaign && `campaign=${a.utm_campaign}`, a.utm_content && `content=${a.utm_content}`, a.utm_term && `term=${a.utm_term}`, a.yclid && 'yclid', a.landing && `landing=${a.landing}`].filter(Boolean)
-  return parts.join(' · ')
+  if (!a.utm_source || a.utm_source === 'direct') return ''
+  const parts = [a.utm_source, MEDIUM[a.utm_medium] || a.utm_medium, a.utm_campaign && `кампания ${a.utm_campaign}`, a.utm_content && `объявление ${a.utm_content}`, a.utm_term && `запрос «${a.utm_term}»`].filter(Boolean)
+  return `Откуда: ${parts.join(', ')}`
 }
+
 export function initAnalytics(router) {
   captureAttribution()
   document.addEventListener(

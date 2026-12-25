@@ -22,6 +22,7 @@ npm run preview    # посмотреть собранный сайт
 | Связь «программа → занятия в расписании» | `GROUPS` в `src/lib/schedule.js` |
 | Тренеры | `src/data/coaches.json` + фото в `public/img/coaches/` |
 | Политика и согласие | `src/data/legal.json` |
+| Ролик о клубе | `public/video/fitnes-tochka.mp4` (оригинальное качество), обложка — `poster.webp`. Качается только по нажатию |
 
 ## Настройки сборки (GitHub → Settings → Secrets and variables → Actions → Variables)
 
@@ -59,7 +60,7 @@ npm run preview    # посмотреть собранный сайт
 **Что уже сделано**
 - `sitemap.xml`, `robots.txt` (на боевом домене явно разрешены ИИ-краулеры: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, Yandex Additional), `llms.txt` (краткое описание для ИИ, шаблон — `scripts/llms.txt`, править при изменении фактов).
 - Каждая страница: `canonical`, `hreflang` (где есть EN), Open Graph, JSON-LD (Organization/LocalBusiness, хлебные крошки, товары/списки).
-- Источник визита (`utm_*`, `yclid`, реферер: Яндекс/Google/ИИ-сервисы) запоминается на время сессии и **попадает в текст заявки** и в параметры целей, чтобы видеть «Директ / кампания / ключ» по каждой заявке.
+- Источник визита (`utm_*`, `yclid`, реферер: Яндекс/Google/ИИ-сервисы) запоминается на время сессии и **попадает в текст заявки** строкой «Откуда: yandex, реклама, кампания …» (прямой заход не пишем) и в параметры целей, чтобы видеть «Директ / кампания / ключ» по каждой заявке.
 - Цели Метрики и клики по контактам — см. «Цели Метрики».
 
 **Переменные репозитория** (Settings → Secrets and variables → Actions → Variables)

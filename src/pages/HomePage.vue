@@ -30,8 +30,10 @@ onMounted(() => {
   const mobile = window.matchMedia('(max-width: 899px)').matches
   const src = `${base}video/${mobile ? 'hero-mobile' : 'hero'}.mp4`
   // Видео не отнимает канал у текста и картинок: стартует через 0,6 с (телефон) или 0,3 с (компьютер) после загрузки страницы. Экономия трафика и быстрый первый экран.
-  const saveData = navigator.connection && navigator.connection.saveData
-  if (saveData) return
+  const net = navigator.connection
+  if (net && (net.saveData || /2g|3g/.test(net.effectiveType || ''))) return
+  // Просили меньше движения — остаётся постер
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   let started = false
   const start = () => { if (!started) { started = true; heroSrc.value = src } }
   const arm = () => setTimeout(start, mobile ? 600 : 300)

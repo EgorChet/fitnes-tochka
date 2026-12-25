@@ -17,9 +17,9 @@ import { site } from '../data/site.js'
       </div>
     </div>
     <div class="container">
-      <div class="reviews" tabindex="0" aria-label="Отзывы клиентов">
+      <div class="reviews" role="region" tabindex="0" aria-label="Отзывы клиентов">
         <figure v-for="r in reviews" :key="r.name" class="review" style="margin:0">
-          <span class="stars" aria-label="5 из 5">★★★★★</span>
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
           <p>{{ r.text }}</p>
           <footer>{{ r.name }}</footer>
         </figure>

@@ -7,7 +7,9 @@
     <link rel="icon" href="%BASE_URL%img/logo-icon.webp" type="image/webp" />
     <link rel="apple-touch-icon" href="%BASE_URL%img/logo-icon.webp" />
     <style>
-#loader{position:fixed;inset:0;z-index:999;display:flex;pointer-events:all}
+/* lfoff: если скрипт не загрузился или долго едет, заставка уходит сама — готовый текст страницы уже под ней */
+#loader{position:fixed;inset:0;z-index:999;display:flex;pointer-events:all;animation:lfoff .4s 3.5s forwards!important}
+@keyframes lfoff{to{opacity:0;visibility:hidden}}
 #loader .sl{flex:1;height:100%;background:#0a0a0c;transition:transform .7s cubic-bezier(.76,0,.24,1)}
 #loader .sl:nth-child(2){transition-delay:.06s}#loader .sl:nth-child(3){transition-delay:.12s}#loader .sl:nth-child(4){transition-delay:.18s}#loader .sl:nth-child(5){transition-delay:.24s}
 #loader .lc{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;transition:opacity .25s}

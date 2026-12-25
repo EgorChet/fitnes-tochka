@@ -1,9 +1,10 @@
 <script setup>
-import { ref, computed, useId } from 'vue'
+import { ref, computed, useId, watchEffect } from 'vue'
 import { useRouter } from 'vue-router'
 import { site } from '../data/site.js'
 import { goal, attribution, attributionLine } from '../lib/analytics.js'
 import { lastLead, validPhone, prettyPhone, focusInvalid } from '../lib/lead.js'
+import { draft } from '../lib/draft.js'
 
 const router = useRouter()
 
@@ -16,8 +17,9 @@ const props = defineProps({
   note: { type: String, default: '' },
 })
 
-const name = ref('')
-const phone = ref('')
+const name = ref(draft.name)
+const phone = ref(draft.phone)
+watchEffect(() => { draft.name = name.value; draft.phone = phone.value })
 const message = ref('')
 const agree = ref(false)
 const state = ref('idle') // idle | sending | ok | error
@@ -34,7 +36,7 @@ const leadText = () =>
   `Здравствуйте! Заявка с сайта (${props.source}).\nИмя: ${name.value}\nТелефон: ${phone.value}` +
   (props.note && props.note !== props.source ? `\n${props.note}` : '') +
   (message.value ? `\nСообщение: ${message.value}` : '') +
-  (attributionLine() ? `\n(${attributionLine()})` : '')
+  (attributionLine() ? `\n${attributionLine()}` : '')
 
 async function submit() {
   tried.value = true
@@ -96,7 +98,7 @@ function done() {
     </div>
     <label class="consent">
       <input v-model="agree" type="checkbox" required :aria-invalid="!!err.agree" />
-      <span>Нажимая кнопку, вы даёте <router-link to="/consent">согласие на обработку персональных данных</router-link> и соглашаетесь с <router-link to="/privacy">политикой конфиденциальности</router-link>.<em v-if="err.agree" class="field-err">{{ err.agree }}</em></span>
+      <span>Нажимая кнопку, вы даёте <router-link to="/consent" target="_blank">согласие на обработку персональных данных</router-link> и соглашаетесь с <router-link to="/privacy" target="_blank">политикой конфиденциальности</router-link>.<em v-if="err.agree" class="field-err">{{ err.agree }}</em></span>
     </label>
     <button class="btn" type="submit" :disabled="state === 'sending'">{{ button }}</button>
     <p v-if="state === 'error'" class="form-note form-note--err" role="alert">

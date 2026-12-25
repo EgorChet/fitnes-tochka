@@ -19,7 +19,7 @@ if (coach.value) {
   const c = coach.value
   useSeo({
     title: `${c.name} — ${c.role.toLowerCase()}`,
-    description: `${c.name}, ${c.role.toLowerCase()} фитнес-клуба «Фитнес Точка» (Косино, Новокосино). ${c.spec.slice(0, 120).trim()}…`,
+    description: `${c.name}, ${c.role.toLowerCase()} фитнес-клуба «Фитнес Точка» (Косино, Новокосино). ${c.spec.length > 120 ? `${c.spec.slice(0, 120).trim()}…` : c.spec}`,
     path: `/coaches/${c.slug}`,
     image: c.photo.replace('img/', ''),
     type: 'profile',

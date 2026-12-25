@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useSeo } from '../composables/useSeo.js'
 import { days, slots, halls, ages, trainers, programNames, isProgram, programCount, sameName, minutes, moscowNow } from '../lib/schedule.js'
 import { plural } from '../lib/format.js'
+import { keepScroll } from '../lib/scroll.js'
 import PageHero from '../components/PageHero.vue'
 import CtaBand from '../components/CtaBand.vue'
 import SignupDialog from '../components/SignupDialog.vue'
@@ -44,6 +45,7 @@ const day = computed(() => {
 const set = (patch) => {
   const query = { ...route.query, ...patch }
   for (const k in query) if (query[k] === '') delete query[k]
+  keepScroll()
   router.replace({ query })
 }
 const filtered = computed(() => !!(program.value || coach.value || hall.value || age.value))

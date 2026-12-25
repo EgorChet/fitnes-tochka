@@ -1,5 +1,7 @@
+import { nextTick } from 'vue'
 import { ViteSSG } from 'vite-ssg'
 import { initAnalytics } from './lib/analytics.js'
+import { scrollBehavior } from './lib/scroll.js'
 import App from './App.vue'
 import './styles/tokens.css'
 import './styles/main.css'
@@ -55,16 +57,18 @@ export const createApp = ViteSSG(
   {
     routes,
     base: import.meta.env.BASE_URL,
-    scrollBehavior(to, from, saved) {
-      if (saved) return saved
-      if (to.path === from.path && !to.hash) return false // смена фильтра в адресе не прокручивает страницу
-      if (to.hash) return { el: to.hash, top: 90, behavior: 'smooth' }
-      return { top: 0 }
-    },
+    scrollBehavior,
   },
   ({ app, router, isClient }) => {
     app.directive('reveal', reveal)
     if (isClient) initAnalytics(router)
+    // После перехода фокус — в начало новой страницы: иначе клавиатура и диктор остаются на ссылке, которой уже нет
+    if (isClient) {
+      router.afterEach((to, from, failure) => {
+        if (failure || !from.matched.length || to.path === from.path) return
+        nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
+      })
+    }
     if (isClient) {
       const el = document.getElementById('loader')
       if (el) {

@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { img } from '../data/site.js'
+import { img, imgSet } from '../data/site.js'
 const props = defineProps({
   image: String,
   eyebrow: String,
@@ -17,7 +17,8 @@ const parents = computed(() => props.crumbs.filter((c) => c.path && norm(c.path)
 
 <template>
   <section class="page-hero" :class="{ 'has-img': image }">
-    <div v-if="image" class="page-hero__img" aria-hidden="true"><img :src="img(image)" alt="" width="1200" height="800" fetchpriority="high" /></div>
+    <!-- фон приглушён и под текстом, поэтому на телефоне намеренно берём лёгкую версию (50vw) -->
+    <div v-if="image" class="page-hero__img" aria-hidden="true"><img :src="img(image)" :srcset="imgSet(image)" sizes="(max-width: 899px) 50vw, 62vw" alt="" width="1200" height="800" fetchpriority="high" /></div>
     <div class="container">
       <nav v-if="parents.length" class="crumbs" aria-label="Хлебные крошки">
         <router-link to="/">Главная</router-link>

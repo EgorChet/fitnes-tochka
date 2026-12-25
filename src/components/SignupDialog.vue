@@ -6,6 +6,7 @@ import LeadForm from './LeadForm.vue'
 /** Запись на конкретное занятие. Нативный dialog: фокус внутри, Escape закрывает, фокус возвращается на кнопку. */
 const slot = defineModel({ type: Object, default: null })
 const dlg = ref(null)
+let downOut = false // закрываем, только если и нажали, и отпустили на фоне: выделение текста в поле не должно закрывать форму
 watch(slot, async (v) => {
   await nextTick()
   if (v && !dlg.value.open) dlg.value.showModal()
@@ -16,7 +17,7 @@ const note = (s) => `Занятие: ${s.title}\nКогда: ${when(s)}\nТре�
 </script>
 
 <template>
-  <dialog ref="dlg" class="sheet" aria-labelledby="signup-title" @close="slot = null" @click.self="slot = null">
+  <dialog ref="dlg" class="sheet" aria-labelledby="signup-title" @close="slot = null" @pointerdown="downOut = $event.target === dlg" @click.self="downOut && (slot = null)">
     <div v-if="slot" class="sheet__in">
       <button class="sheet__x" type="button" aria-label="Закрыть" @click="slot = null">×</button>
       <h2 id="signup-title">Запись на занятие</h2>

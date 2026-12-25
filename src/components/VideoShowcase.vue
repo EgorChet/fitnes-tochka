@@ -5,9 +5,13 @@ import { site } from '../data/site.js'
 const base = import.meta.env.BASE_URL
 const v = ref(null)
 const playing = ref(false)
+// Ролик весит 28 МБ, качество не снижаем, поэтому качаем его только по нажатию: до этого показан постер
 const play = () => {
+  const el = v.value
+  if (!el.src) el.src = `${base}video/fitnes-tochka.mp4`
   playing.value = true
-  v.value?.play()
+  el.focus({ preventScroll: true })
+  el.play().catch(() => { /* автозапуск запрещён или сеть: у видео остаются свои кнопки */ })
 }
 </script>
 
@@ -26,8 +30,8 @@ const play = () => {
       </div>
       <div v-reveal="120" class="vshow__stage">
         <div class="vshow__phone" :class="{ 'is-playing': playing }">
-          <video ref="v" :src="`${base}video/fitnes-tochka.mp4`" :poster="`${base}video/poster.webp`" :controls="playing" controlslist="nodownload" playsinline preload="metadata" width="1080" height="1920" @ended="playing = false" />
-          <button v-if="!playing" class="vshow__play" aria-label="Смотреть видео" @click="play"><i /></button>
+          <video ref="v" :poster="`${base}video/poster.webp`" :controls="playing" controlslist="nodownload" playsinline preload="none" tabindex="-1" width="1080" height="1920" @ended="playing = false" />
+          <button v-if="!playing" type="button" class="vshow__play" aria-label="Смотреть видео" @click="play"><i /></button>
         </div>
         <span class="vshow__chip vshow__chip--a">Тренажёрный зал</span>
         <span class="vshow__chip vshow__chip--b">Групповые студии</span>

@@ -14,7 +14,7 @@ export function organizationLd() {
     description: `${site.tagline}: тренажёрный зал, групповые программы, детский клуб, SPA.`,
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/img/logo-icon.webp`,
-    image: [`${SITE_URL}/img/og-cover.webp`, `${SITE_URL}/img/gym-hero.webp`],
+    image: [`${SITE_URL}/img/og-cover.jpg`, `${SITE_URL}/img/gym-hero.webp`],
     telephone: site.phones.reception.href,
     email: site.email,
     address: {
@@ -49,7 +49,7 @@ const clampDesc = (d, name) => {
   return d
 }
 
-export function useSeo({ title, description, path = '/', image = 'og-cover.webp', noindex = false, crumbs = [], ld = [], type = 'website' }) {
+export function useSeo({ title, description, path = '/', image = 'og-cover.jpg', noindex = false, crumbs = [], ld = [], type = 'website' }) {
   const fullTitle0 = path === '/' ? title : `${title} — ${site.name}`
   const fullTitle = clampTitle(fullTitle0, title)
   const url = abs(path)

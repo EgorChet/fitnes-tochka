@@ -1,0 +1,14 @@
+/** Фильтры расписания меняют только адрес: страницу при этом прокручивать нельзя.
+ *  Любой другой переход (в том числе повторный клик по текущему пункту меню) ведёт к началу страницы. */
+let keep = false
+export const keepScroll = () => { keep = true }
+export function scrollBehavior(to, from, saved) {
+  const stay = keep
+  keep = false
+  // instant: в CSS включена плавная прокрутка, без этого новая страница «проезжала» снизу вверх
+  if (saved) return { ...saved, behavior: 'instant' }
+  if (stay) return false
+  if (to.hash) return { el: to.hash, top: 90, behavior: 'smooth' }
+  if (!from.matched.length) return false // первая загрузка: посетитель мог уже начать прокручивать
+  return { top: 0, behavior: to.path === from.path ? 'smooth' : 'instant' }
+}

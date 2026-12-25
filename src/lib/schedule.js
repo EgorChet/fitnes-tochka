@@ -14,11 +14,11 @@ const order = (n) => (n + 6) % 7 // неделя начинается с пон�
 
 // Порядок слов в имени и «ё» в расписании и в карточках тренеров отличаются
 const norm = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').split(/\s+/).sort().join(' ')
-const slugs = new Map(coaches.map((c) => [norm(c.name), c.slug]))
+const cards = new Map(coaches.map((c) => [norm(c.name), c]))
 export const sameName = (a, b) => norm(a) === norm(b)
 
 export const slots = schedule
-  .map((s, i) => ({ ...s, id: i, coachSlug: slugs.get(norm(s.trainer)) }))
+  .map((s, i) => { const c = cards.get(norm(s.trainer)); return { ...s, id: i, trainer: c?.name || s.trainer, coachSlug: c?.slug } })
   .sort((a, b) => order(a.day) - order(b.day) || a.start.localeCompare(b.start))
 
 /** Программа с сайта → названия занятий в расписании. Только те, где название программы прямо
