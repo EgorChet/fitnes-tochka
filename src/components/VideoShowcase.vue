@@ -5,11 +5,13 @@ import { site } from '../data/site.js'
 const base = import.meta.env.BASE_URL
 const v = ref(null)
 const playing = ref(false)
+const broken = ref(false)
 // Ролик весит 28 МБ, качество не снижаем, поэтому качаем его только по нажатию: до этого показан постер
 const play = () => {
   const el = v.value
   if (!el.getAttribute('src')) el.src = `${base}video/fitnes-tochka.mp4`
   playing.value = true
+  broken.value = false
   el.focus({ preventScroll: true })
   el.play().catch(() => { /* автозапуск запрещён или сеть: у видео остаются свои кнопки */ })
 }
@@ -18,6 +20,7 @@ const failed = () => {
   if (!v.value?.getAttribute('src')) return
   v.value.removeAttribute('src')
   playing.value = false
+  broken.value = true
 }
 </script>
 
@@ -36,8 +39,9 @@ const failed = () => {
       </div>
       <div v-reveal="120" class="vshow__stage" :class="{ 'is-playing': playing }">
         <div class="vshow__phone" :class="{ 'is-playing': playing }">
-          <video ref="v" :poster="`${base}video/poster.webp`" :controls="playing" controlslist="nodownload" playsinline preload="none" tabindex="-1" width="1080" height="1920" @ended="playing = false" @error="failed" />
+          <video ref="v" :poster="`${base}video/poster.webp`" :controls="playing" controlslist="nodownload" playsinline preload="none" :tabindex="playing ? 0 : -1" width="1080" height="1920" @ended="playing = false" @error="failed" />
           <button v-if="!playing" type="button" class="vshow__play" aria-label="Смотреть видео" @click="play"><i /></button>
+          <p v-if="broken" class="vshow__err" role="status">Видео не загрузилось. Нажмите ещё раз.</p>
         </div>
         <span class="vshow__chip vshow__chip--a">Тренажёрный зал</span>
         <span class="vshow__chip vshow__chip--b">Групповые студии</span>
@@ -62,6 +66,7 @@ const failed = () => {
 .vshow__phone::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), transparent 30%, rgba(0, 0, 0, 0.45)); pointer-events: none; transition: opacity 0.4s; }
 .vshow__phone.is-playing::after { opacity: 0; }
 .vshow__play { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
+.vshow__err { position: absolute; z-index: 2; inset: auto 16px 24px; margin: 0; text-align: center; font-size: var(--fs-sm); pointer-events: none; }
 .vshow__play i { position: relative; width: 84px; height: 84px; border-radius: 50%; background: var(--accent); box-shadow: 0 10px 40px rgba(253, 0, 46, 0.7); transition: transform 0.3s var(--ease); }
 .vshow__play i::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-30%, -50%); border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #fff; }
 .vshow__play i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); animation: vpulse 1.8s ease-out infinite; }

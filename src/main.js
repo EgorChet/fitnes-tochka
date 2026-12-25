@@ -64,11 +64,11 @@ export const createApp = ViteSSG(
     if (isClient) initAnalytics(router)
     // /cards/index.html — тот же файл, что и /cards/, но роутер показывал на нём 404
     if (isClient) router.beforeEach((to) => (to.path.endsWith('/index.html') ? { path: to.path.slice(0, -10), query: to.query, hash: to.hash, replace: true } : undefined))
-    // После перехода фокус — в начало новой страницы: иначе клавиатура и диктор остаются на ссылке, которой уже нет
+    // После перехода фокус — в начало новой страницы или на блок из ссылки (форма #trial): иначе клавиатура и диктор остаются на ссылке, которой уже нет
     if (isClient) {
       router.afterEach((to, from, failure) => {
-        if (failure || !from.matched.length || samePath(to.path) === samePath(from.path)) return
-        nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
+        if (failure || !from.matched.length || (samePath(to.path) === samePath(from.path) && (!to.hash || to.hash === from.hash))) return
+        nextTick(() => (document.getElementById(to.hash.slice(1)) || document.getElementById('main'))?.focus({ preventScroll: true }))
       })
     }
     if (isClient) {
