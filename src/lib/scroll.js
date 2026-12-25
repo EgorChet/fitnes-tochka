@@ -15,3 +15,7 @@ export function scrollBehavior(to, from, saved) {
   if (!from.matched.length) return false // первая загрузка: посетитель мог уже начать прокручивать
   return { top: 0, behavior: samePath(to.path) === samePath(from.path) ? 'smooth' : 'instant' }
 }
+
+/** Поле с ошибкой видно целиком, вместе с подписью: браузер не прокручивает, если поле хоть краем на экране, и оно оставалось под шапкой.
+ *  Отступы под шапку и нижнюю плашку берутся из scroll-padding. */
+export const showFocused = () => document.activeElement?.closest('.field, label')?.scrollIntoView({ block: 'nearest' })
